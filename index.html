@@ -1046,6 +1046,35 @@ a.pill.conf.title-bar > span { pointer-events: none; }
 }
 </style>
 <style>
+/* phones: focused case studies as tap-to-open pills */
+.lpm{display:none}
+@media (max-width:720px){
+  .lp-row{display:none!important}
+  .lpm{display:flex;flex-direction:column;gap:8px}
+  .lpm-h{display:flex;align-items:center;gap:12px;width:100%;height:56px;padding:0 18px 0 6px;border:0;border-radius:28px;background:#eee;color:rgb(43,23,3);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s}
+  .lpm-acc.open .lpm-h{background:rgb(43,23,3);color:#fff}
+  .lpm-acc.open .lpm-h .y,.lpm-acc.open .lpm-h .lock{color:rgba(255,255,255,.6)}
+  .lpm-h img{width:44px;height:44px;border-radius:22px;object-fit:cover;flex:none}
+  .lpm img.fit{object-fit:contain;background:#dcd9d3}
+  .lpm-h img.fit{padding:2px}
+  .lpm-h .t{flex:1;font-size:14px;min-width:0}
+  .lpm-h .y{color:rgba(43,23,3,.5);font-feature-settings:'tnum'}
+  .lpm-h .lock{width:9px;height:11px;flex:none;color:rgba(43,23,3,.55)}
+  .lpm-h .x{width:22px;height:22px;flex:none;position:relative;transition:transform .45s cubic-bezier(.33,0,0,1)}
+  .lpm-h .x::before,.lpm-h .x::after{content:'';position:absolute;left:4px;right:4px;top:10.5px;height:1px;background:currentColor}
+  .lpm-h .x::after{transform:rotate(90deg)}
+  .lpm-acc.open .lpm-h .x{transform:rotate(45deg)}
+  .lpm-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.33,0,0,1)}
+  .lpm-acc.open .lpm-b{grid-template-rows:1fr}
+  .lpm-b>div{overflow:hidden}
+  .lpm-b .in{margin-top:8px;background:#fff;border-radius:22px;padding:8px 8px 10px;opacity:0;transform:translateY(-8px);transition:opacity .4s cubic-bezier(.33,0,0,1),transform .5s cubic-bezier(.33,0,0,1)}
+  .lpm-acc.open .lpm-b .in{opacity:1;transform:none;transition-delay:.08s}
+  .lpm-b img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block}
+  .lpm-b p{margin:10px 8px 12px;font-size:13px;line-height:1.45;color:rgba(43,23,3,.7)}
+  .lpm-b .go{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 16px;border-radius:45px;background:#eee;font-size:13px;color:inherit;text-decoration:none}
+  .lpm-b .go:active{background:#b7ff00}
+}
+
 .lp{padding:140px 0 0}
 .lp-intro{font-size:clamp(18px,1.9vw,24px);line-height:1.3;letter-spacing:-.3px;max-width:22em}
 .lp-sub{display:block;margin-top:14px;font-size:13px;letter-spacing:-.05px;color:rgba(43,23,3,.5)}
@@ -1099,6 +1128,24 @@ a.pill.conf.title-bar > span { pointer-events: none; }
     <section class="lp" aria-label="selected work">
       <p class="lp-intro">I design new ways for people to experience technology, objects and environments, turning emerging possibilities into something tangible.<span class="lp-sub">Tokyo. Seventeen years across product, brand and experience.</span></p>
       <p class="lp-label">focused case studies</p>
+      <div class="lpm" aria-label="focused case studies">
+        <div class="lpm-acc">
+          <button class="lpm-h" aria-expanded="false"><img class="" src="images/landing/m/qr-sq.jpg" alt=""><span class="t">QR de Kessai</span><svg class="lock" viewBox="0 0 10 12" aria-label="password required" role="img"><rect x="1" y="5" width="8" height="6.2" rx="1.4" fill="currentColor"/><path d="M2.9 5V3.6a2.1 2.1 0 0 1 4.2 0V5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="y">2022</span><span class="x"></span></button>
+          <div class="lpm-b"><div><div class="in"><img class="" src="images/landing/m/qr-wide.jpg" alt="QR de Kessai"><p>Pay at any vending machine with the phone already in your hand. No app, no account.</p><a class="go" href="qr-de-kessai.html"><span>open case study</span><span>→</span></a></div></div></div>
+        </div>
+        <div class="lpm-acc">
+          <button class="lpm-h" aria-expanded="false"><img class="" src="images/landing/m/meiji-sq.jpg" alt=""><span class="t">Meiji Brand Link</span><svg class="lock" viewBox="0 0 10 12" aria-label="password required" role="img"><rect x="1" y="5" width="8" height="6.2" rx="1.4" fill="currentColor"/><path d="M2.9 5V3.6a2.1 2.1 0 0 1 4.2 0V5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="y">2023</span><span class="x"></span></button>
+          <div class="lpm-b"><div><div class="in"><img class="" src="images/landing/m/meiji-wide.jpg" alt="Meiji Brand Link"><p>A QR on the pack that answers a visitor’s questions about what’s inside, in five languages.</p><a class="go" href="meiji-digital-experience.html"><span>open case study</span><span>→</span></a></div></div></div>
+        </div>
+        <div class="lpm-acc">
+          <button class="lpm-h" aria-expanded="false"><img class="" src="images/landing/m/bench-sq.jpg" alt=""><span class="t">Moving Bench</span><span class="y">2026</span><span class="x"></span></button>
+          <div class="lpm-b"><div><div class="in"><img class="" src="images/landing/m/bench-wide.jpg" alt="Moving Bench"><p>A public bench that responds to you, without being touched.</p><a class="go" href="moving-bench.html"><span>open case study</span><span>→</span></a></div></div></div>
+        </div>
+        <div class="lpm-acc">
+          <button class="lpm-h" aria-expanded="false"><img class="fit" src="images/landing/m/shoe-t.gif" alt=""><span class="t">PUMA H-STREET</span><svg class="lock" viewBox="0 0 10 12" aria-label="password required" role="img"><rect x="1" y="5" width="8" height="6.2" rx="1.4" fill="currentColor"/><path d="M2.9 5V3.6a2.1 2.1 0 0 1 4.2 0V5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="y">2026</span><span class="x"></span></button>
+          <div class="lpm-b"><div><div class="in"><img class="fit" src="images/landing/m/shoe-t.gif" alt="PUMA H-STREET"><p>A launch activation that puts the shoe on stage.</p><a class="go" href="puma-hstreet.html"><span>open case study</span><span>→</span></a></div></div></div>
+        </div>
+      </div>
       <div class="lp-row">
         <a class="lp-card" href="qr-de-kessai.html" style="--w:19"><span class="lp-pill"><span>QR de Kessai</span><svg class="lp-lock" viewBox="0 0 10 12" aria-label="password required" role="img"><title>password required</title><rect x="1" y="5" width="8" height="6.2" rx="1.4" fill="currentColor"/><path d="M2.9 5V3.6a2.1 2.1 0 0 1 4.2 0V5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="lp-y">2022</span><span class="lp-ar">→</span></span><span class="lp-img tile"><img src="images/landing/qr-front.jpg" alt="Vending machine with the QR de Kessai service"></span><span class="lp-cap">Pay at any vending machine with the phone in your hand.</span></a>
         <a class="lp-card" href="meiji-digital-experience.html" style="--w:34"><span class="lp-pill"><span>Meiji Brand Link</span><svg class="lp-lock" viewBox="0 0 10 12" aria-label="password required" role="img"><title>password required</title><rect x="1" y="5" width="8" height="6.2" rx="1.4" fill="currentColor"/><path d="M2.9 5V3.6a2.1 2.1 0 0 1 4.2 0V5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="lp-y">2023</span><span class="lp-ar">→</span></span><span class="lp-img"><img src="images/landing/meiji-hands.jpg" alt="Hands holding a Meiji Almond pack with the Brand Link QR"></span><span class="lp-cap">A QR on the pack that answers a visitor’s questions.</span></a>
@@ -2234,6 +2281,9 @@ a.pill.conf.title-bar > span { pointer-events: none; }
   if (bar) bar.addEventListener('click', function () { setTimeout(syncActive, 0); });
   syncActive();
 })();
+</script>
+<script>
+(function(){var accs=document.querySelectorAll('.lpm-acc');accs.forEach(function(a){a.querySelector('.lpm-h').addEventListener('click',function(){var o=!a.classList.contains('open');accs.forEach(function(x){x.classList.remove('open');x.querySelector('.lpm-h').setAttribute('aria-expanded','false')});if(o){a.classList.add('open');a.querySelector('.lpm-h').setAttribute('aria-expanded','true')}})})})();
 </script>
 </body>
 </html>
