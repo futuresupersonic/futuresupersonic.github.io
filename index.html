@@ -1051,7 +1051,8 @@ a.pill.conf.title-bar > span { pointer-events: none; }
 @media (max-width:720px){
   .lp-row{display:none!important}
   .lpm{display:flex;flex-direction:column;gap:8px}
-  .lpm-h{display:flex;align-items:center;gap:12px;width:100%;height:56px;padding:0 18px 0 6px;border:0;border-radius:28px;background:#eee;color:rgb(43,23,3);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s}
+  .lpm-h{display:flex;align-items:center;gap:12px;width:100%;height:56px;padding:0 18px 0 6px;border:0;border-radius:28px;background:#eee;color:rgb(43,23,3);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(43,23,3,.05),0 10px 24px -16px rgba(43,23,3,.4);transition:background .25s,box-shadow .35s}
+  .lpm-acc.open .lpm-h{box-shadow:0 2px 4px rgba(43,23,3,.08),0 14px 30px -14px rgba(43,23,3,.55)}
   .lpm-acc.open .lpm-h{background:rgb(43,23,3);color:#fff}
   .lpm-acc.open .lpm-h .y,.lpm-acc.open .lpm-h .lock{color:rgba(255,255,255,.6)}
   .lpm-h img{width:44px;height:44px;border-radius:22px;object-fit:cover;flex:none}
@@ -1066,8 +1067,8 @@ a.pill.conf.title-bar > span { pointer-events: none; }
   .lpm-acc.open .lpm-h .x{transform:rotate(45deg)}
   .lpm-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.33,0,0,1)}
   .lpm-acc.open .lpm-b{grid-template-rows:1fr}
-  .lpm-b>div{overflow:hidden}
-  .lpm-b .in{margin-top:8px;background:#fff;border-radius:22px;padding:8px 8px 10px;opacity:0;transform:translateY(-8px);transition:opacity .4s cubic-bezier(.33,0,0,1),transform .5s cubic-bezier(.33,0,0,1)}
+  .lpm-b>div{overflow:hidden;margin:0 -12px -16px;padding:0 12px 16px;min-height:0}
+  .lpm-b .in{margin:8px 0 10px;background:#fff;border-radius:22px;padding:8px 8px 10px;box-shadow:0 1px 2px rgba(43,23,3,.05),0 16px 34px -20px rgba(43,23,3,.4);opacity:0;transform:translateY(-8px);transition:opacity .4s cubic-bezier(.33,0,0,1),transform .5s cubic-bezier(.33,0,0,1)}
   .lpm-acc.open .lpm-b .in{opacity:1;transform:none;transition-delay:.08s}
   .lpm-b img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block}
   .lpm-b p{margin:10px 8px 12px;font-size:13px;line-height:1.45;color:rgba(43,23,3,.7)}
