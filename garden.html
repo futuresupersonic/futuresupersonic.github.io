@@ -5177,7 +5177,10 @@ a.cvp-proj:hover { background: #f0ecec; }
     var tx = window.innerWidth / 2;
     var ty = window.innerHeight * 0.55;
 
-    hint.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+    /* Touch screens have no cursor to follow: centre the hint and word it for a tap */
+    var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    if (touch) hint.textContent = 'tap anywhere for sound';
+    hint.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translateX(-50%)';
     /* Small delay so hint appears after the page settles */
     setTimeout(function() { hint.style.opacity = '1'; }, 300);
 
