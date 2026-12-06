@@ -2073,33 +2073,39 @@ a.cvp-proj:hover { background: #f0ecec; }
   z-index: 5;
   background: none;
   border: none;
-  padding: 4px 0;
+  padding: 6px 0;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   font-family: inherit;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: -0.05px;
   color: var(--ink-faint);
   white-space: nowrap;
   user-select: none;
-  transition: color 300ms var(--ease-1), letter-spacing 350ms var(--ease-1);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 300ms var(--ease-1);
 }
-#soundToggle:hover {
-  color: var(--ink-soft);
-  letter-spacing: 0.22em;
+#soundToggle:hover, #soundToggle.is-on { color: var(--ink-soft); }
+#soundToggle .st-track {
+  position: relative;
+  width: 26px; height: 15px;
+  border-radius: 8px;
+  background: rgba(43,23,3,.14);
+  transition: background 260ms var(--ease-1);
 }
-#soundToggle.is-on { color: var(--ink-soft); }
-#soundToggle.is-on:hover { color: var(--ink); letter-spacing: 0.22em; }
-#soundToggle .st-dot {
-  font-size: 8px;
-  display: inline-block;
-  transition: transform 400ms var(--ease-spatial);
+#soundToggle .st-knob {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(43,23,3,.25);
+  transition: transform 260ms var(--ease-1);
 }
-#soundToggle.is-on .st-dot { transform: scale(1.2); }
+#soundToggle.is-on .st-track { background: rgb(43,23,3); }
+#soundToggle.is-on .st-knob { transform: translateX(11px); }
 
 /* =========================================================
    AUDIO HINT — follows mouse for 2.5s on load
@@ -2164,10 +2170,9 @@ a.cvp-proj:hover { background: #f0ecec; }
     </div>
 
     <!-- Sound toggle — left of zoom controls -->
-    <button id="soundToggle" aria-label="Toggle sound">
-      <span class="st-label">SOUND</span>
-      <span class="st-dot">⚪︎</span>
-      <span class="st-state">OFF</span>
+    <button id="soundToggle" role="switch" aria-checked="false" aria-label="sound">
+      <span class="st-label">sound</span>
+      <span class="st-track"><span class="st-knob"></span></span>
     </button>
 
     <!-- Floating content cards overlay the scene (no reflow) -->
@@ -5057,8 +5062,6 @@ a.cvp-proj:hover { background: #f0ecec; }
   var audio       = document.getElementById('bgAudio');
   if (!soundToggle || !audio) return;
 
-  var stDot   = soundToggle.querySelector('.st-dot');
-  var stState = soundToggle.querySelector('.st-state');
 
   var TARGET_VOL = 0.38;
   var fadeIv     = null;
@@ -5096,8 +5099,17 @@ a.cvp-proj:hover { background: #f0ecec; }
 
   function setPlaying(on) {
     soundToggle.classList.toggle('is-on', on);
-    stDot.textContent   = on ? '◉' : '⚪︎';
-    stState.textContent = on ? 'ON' : 'OFF';
+    soundToggle.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+
+  /* Stop for certain. iPhone Safari ignores audio.volume, so a volume fade
+     alone never finishes there: fade where possible, then pause regardless. */
+  var stopTo = null;
+  function stopAudio(ms) {
+    setPlaying(false);
+    clearTimeout(stopTo);
+    fadeOut(ms, function() { audio.pause(); });
+    stopTo = setTimeout(function() { clearFade(); audio.pause(); }, ms + 80);
   }
 
   /* ── Muted autoplay — browsers always allow muted start ─── */
@@ -5132,23 +5144,21 @@ a.cvp-proj:hover { background: #f0ecec; }
   /* ── SOUND toggle ────────────────────────────────────────── */
   soundToggle.addEventListener('click', function(e) {
     e.stopPropagation();
-    if (audio.paused) {
-      audio.play().then(function() {
-        setPlaying(true);
-        fadeIn(2500);
-      }).catch(function() {});
+    if (soundToggle.classList.contains('is-on')) {
+      stopAudio(700);
     } else {
-      fadeOut(1800, function() {
-        audio.pause();
-        setPlaying(false);
-      });
+      clearTimeout(stopTo);
+      started = true;
+      audio.muted = false;
+      setPlaying(true);
+      audio.play().then(function() { fadeIn(2000); }).catch(function() { setPlaying(false); });
     }
   });
 
   /* ── Duck when iPod or any other audio plays ─────────────── */
   document.addEventListener('play', function(e) {
     if (e.target !== audio && !audio.paused) {
-      fadeOut(1200, function() { audio.pause(); setPlaying(false); });
+      stopAudio(900);
     }
   }, true);
 
