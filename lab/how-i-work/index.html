@@ -503,6 +503,7 @@ html.mexp .mframe{position:fixed;inset:0;height:100svh;margin:0;z-index:9000;bac
   .plain .proc>*{flex:0 0 84%!important}
   .procnav{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 4px}.procnav button{width:44px;height:44px;border-radius:50%;background:var(--pill);font-size:18px}
 }
+@media (min-width:721px){.gonext-meadow{display:none}}
 </style></head><body>
 <div class="top"><span class="secwrap"><button class="pill secbtn" id="secBtn"><span id="secName"></span><i>▾</i></button><div class="secmenu" id="secMenu"></div></span><span class="tright"><button class="sndt" id="sndT" aria-label="sound" aria-pressed="false"><svg viewBox="0 0 16 12" width="16" height="12"><path d="M1 4h3l4-3v10L4 8H1z" fill="currentColor"/><path class="w1" d="M10.5 3.5c1 .8 1 4.2 0 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="w2" d="M12.5 1.8c2 1.6 2 6.8 0 8.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="x" d="M10.5 4l4 4M14.5 4l-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button><span class="lang"><button data-l="en" class="on">EN</button><button data-l="ja">JA</button></span></span></div>
 
@@ -551,13 +552,13 @@ html.mexp .mframe{position:fixed;inset:0;height:100svh;margin:0;z-index:9000;bac
     <div class="head reveal"><div class="kick" data-en="How a project grows" data-ja="プロジェクトの育ち方"></div><h1 data-en="From listening to launch is never a straight line." data-ja="聞くことから世に出すまで、一直線には進まない。"></h1><p class="lead" data-en="The surface is what a client sees: seven steps across one meadow. Tap a step to see its stages. Lift the meadow to see what's underneath: the methods behind each step, and the strengths that feed all of them. My values bloom on the front slope. The island at the back is how I can help." data-ja="表面は、クライアントに見える部分。ひとつの草原にまたがる7つのステップ。ステップをタップすると段階が見える。草原を持ち上げると、その下が見える。各ステップを支える方法と、すべてに通じる強み。大切にしていることは手前の斜面に咲き、奥の島は私にできること。"></p></div>
     <button class="mread" data-goto="plain" data-en="Prefer to read? The text version ↓" data-ja="読むほうがいい? テキスト版へ ↓"></button>
     <div class="mframe"><iframe id="meadowFrame" title="How a project grows: an interactive meadow" data-src="meadow/index.html?embed=1" loading="lazy" allow="fullscreen"></iframe></div>
-    <div class="gonext"><button data-goto="futures" data-en="Next: the futures I keep coming back to ↓" data-ja="次へ:何度も戻ってくる未来 ↓"></button></div>
+    <div class="gonext gonext-meadow"><button data-goto="futures" data-en="Next: the futures I keep coming back to ↓" data-ja="次へ:何度も戻ってくる未来 ↓"></button></div>
   </div>
   <div class="futsec" id="futures">
     <div class="head reveal"><div class="kick" data-en="Areas of possible futures" data-ja="ありえる未来の領域"></div><h1 data-en="The futures I keep coming back to." data-ja="何度も戻ってくる、未来のテーマ。"></h1><p class="lead" data-en="These are the questions I keep coming back to. Some became client work, some are prototypes, some are still open. Tap an area, or open everything." data-ja="何度も戻ってくる問い。クライアントワークになったもの、プロトタイプ、まだ開いたままのもの。領域をタップするか、すべてを開いてください。"></p></div>
     <div class="fmap reveal" id="fmap"><svg class="fl"></svg><div class="fnodes"></div>
       <div class="ftop"><button class="fbtn"></button><span data-en="drag to turn · tap an area" data-ja="ドラッグで回す ・ 領域をタップ"></span></div>
-      <div class="fleg"><span class="st-shipped"><i></i><em data-en="shipped" data-ja="実装済み"></em></span><span class="st-proto"><i></i><em data-en="prototype" data-ja="プロトタイプ"></em></span><span class="st-concept"><i></i><em data-en="concept" data-ja="コンセプト"></em></span><span class="st-think"><i></i><em data-en="thinking about" data-ja="考えていること"></em></span></div>
+      <div class="fleg"><span class="st-proto"><i></i><em data-en="prototype" data-ja="プロトタイプ"></em></span><span class="st-concept"><i></i><em data-en="concept" data-ja="コンセプト"></em></span><span class="st-think"><i></i><em data-en="thinking about" data-ja="考えていること"></em></span></div>
       <div class="fcard"></div></div>
     <div class="gonext"><button data-goto="plain" data-en="Next: read it all as text ↓" data-ja="次へ:すべてをテキストで読む ↓"></button></div>
   </div>
@@ -954,13 +955,10 @@ var FUT=[
  {st:'proto',en:['AI in the workspace','The model sits in the workspace with you, not behind a prompt.'],ja:['AIと働く空間','モデルはプロンプトの向こうではなく、作業空間の中にいる。'],
   kids:[['spatial knowledge canvas','空間ナレッジキャンバス'],['live voice in the canvas','キャンバスでのライブ音声']]},
  {st:'concept',en:['Safety in motion','Using movement itself to make people visible and safe.'],ja:['動きの中の安全','動きそのものを使って、人を見えるように、安全にする。'],
-  kids:[['Tyre NightLite (2005)','Tyre NightLite(2005)'],['road-edge light','道の端の光'],['the same idea for surfing','サーフィンへの応用']]},
+  kids:[['road-edge light','道の端の光'],['the same idea for surfing','サーフィンへの応用']]},
  {st:'concept',en:['Home & family tech','One system for a whole family, before smartphones.'],ja:['家庭とテクノロジー','スマートフォン以前に考えた、家族全員のためのひとつの仕組み。'],
   kids:[['Bell Canada VoIP','Bell Canada VoIP'],['4 handsets, one base','4台の端末、ひとつのベース'],['an account for each person','一人ひとりのアカウント']]},
- {st:'shipped',en:['Travel without friction','Helping visitors understand, trust and pay in a country that isn\'t theirs.'],ja:['旅の不安をなくす','自分の国ではない場所で、理解し、信頼し、支払えるように。'],
-  kids:[['QR de Kessai','QR de 決済'],['Meiji Brand Link','明治 Brand Link'],['5 languages','5言語'],['web-first, no app','アプリ不要、Web起点']]},
- {st:'shipped',en:['Places and regions','Experiences rooted in where they happen.'],ja:['場所と地域','その土地に根ざした体験。'],
-  kids:[['Grand Mercure Japan','グランドメルキュール ジャパン'],['hotels across Chūgoku','中国地方のホテル'],['a shipbuilder\'s near-future vision','造船会社の近未来ビジョン']]}
+
 ];
 var FU={open:{en:'Open everything',ja:'すべて開く'},close:{en:'Close all',ja:'すべて閉じる'},drag:{en:'drag to turn · tap an area',ja:'ドラッグで回す ・ 領域をタップ'},hint:{en:'Tap an area to see where it comes from.',ja:'領域をタップすると、どこから来たかが見えます。'}};
 var FX={nodes:[],open:{},rx:-.18,ry:0,vry:.0016,drag:false,built:false,sel:null,R:240,Rt:240};

@@ -16,6 +16,8 @@ h1{font-weight:400;font-size:clamp(26px,3vw,38px);letter-spacing:-.6px;line-heig
 .room canvas.dragging{cursor:grabbing}
 .ui{position:absolute;z-index:3;display:flex;gap:6px;align-items:center}
 .ui.br{right:0;bottom:14px}.ui.bl{left:0;bottom:18px}
+#gonx{display:none}html.embed:not(.mob) #gonx{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:#b7ff00;color:rgb(43,23,3);font-size:12px;border:0;cursor:pointer}html.embed:not(.mob) .ui.bl{bottom:14px}html.embed:not(.mob) .ui.bl .hint{position:absolute;left:0;bottom:42px;white-space:nowrap}html.embed:not(.mob) .tpanel:not(.top){bottom:74px}
+
 .ui button{height:32px;min-width:32px;padding:0 14px;border-radius:var(--radius);background:rgba(255,255,255,.94);box-shadow:0 4px 18px rgba(43,23,3,.08);font-size:12px}
 .ui button.big{font-size:16px;padding:0}.ui button.on{background:var(--ink);color:#fff}
 .hint{font-size:11px;color:var(--soft)}
@@ -116,7 +118,7 @@ html.embed.mob body{overflow:hidden}html.embed.mob .room{height:56vh}
   <div class="pre"><div class="kick">Terrain study · no content yet</div><h1>A meadow in a white room.</h1><p class="lead">The page is the room and the meadow is the installation in it. Drag to walk around it. Lift it to see what's underneath: soil and roots, the part a client never sees.</p></div>
   <section class="room" id="room">
     <canvas id="gl"></canvas>
-    <div class="ui bl"><span class="hint" id="hint">click the meadow, then scroll to zoom · drag to turn · shift-drag to move</span></div>
+    <div class="ui bl"><button id="gonx" type="button"></button><span class="hint" id="hint">click the meadow, then scroll to zoom · drag to turn · shift-drag to move</span></div>
     <div class="ui br"><button class="big" id="zin">+</button><button class="big" id="zout">−</button><button id="all">See it all</button><button id="lift">Lift the meadow</button><button id="home">Reset view</button></div>
     <div class="cap" id="cap">From listening to launch is never a straight line.</div><div class="lbl" id="lbl"><svg id="lsv"></svg></div><div class="card" id="card"></div>
     <div class="load" id="load">growing the meadow…</div>
@@ -492,6 +494,7 @@ function pinLabel(o){var d=o.d;switch(o.kind){case 'step':return TR(d.step,STEPJ
 function setLangM(l){LANGM=l==='ja'?'ja':'en';document.documentElement.lang=LANGM;PINS.forEach(function(o){o.e.textContent=pinLabel(o);o.w=0});ovFill();if(typeof ovsFill==='function')ovsFill();CARD.classList.remove('on');CARD._o=null;
   document.getElementById('home').textContent=TR('Reset view','視点をリセット');document.getElementById('cap').textContent=TR('From listening to launch is never a straight line.','聞くことから世に出すまで、一直線には進まない。');
   lb.textContent=liftT?TR('Set it down','元に戻す'):TR('Lift the meadow','草原を持ち上げる');ALLB.textContent=OVON?TR('Hide overview','全体表示を閉じる'):TR('See it all','全体を見る');
+  var gx=document.getElementById('gonx');if(gx)gx.textContent=TR('Next: the futures I keep coming back to ↓','次へ:何度も戻ってくる未来 ↓');
   var hn=document.getElementById('hint');if(hn)hn.textContent=TR(EMB?'click the meadow, then scroll to zoom · drag to turn':'click the meadow, then scroll to zoom · drag to turn · shift-drag to move',EMB?'草原をクリックしてスクロールでズーム ・ ドラッグで回す':'草原をクリックしてスクロールでズーム ・ ドラッグで回す ・ Shiftドラッグで移動')}
 addEventListener('message',function(e){if(e.data&&e.data.meadowLang)setLangM(e.data.meadowLang)});
 var VPC=[1.6*K,5.0*K],VB={on:false,t0:-99,k:0},VFL=[],VSM=null,HOPEN=false,HIC=[1.2*K,-9.85*K];
@@ -650,6 +653,8 @@ var NAR={Empathize:['Every project starts by listening: watching how people actu
 var NARX={val:['What I value','大切にしていること','Values don\'t belong to one step. They bloom wherever the ground is healthy.','大切にしていることは、ひとつのステップのものではない。土が健やかなところに咲く。'],
  help:['Ways I can help','私にできること','The island apart from the path: what I offer, whatever stage you are at.','道から離れた島。どの段階にいても、私が提供できること。'],
  lift:['Behind the scenes','見えないところ','Lift the meadow. Under each step are the methods, and under everything run the strengths that feed it.','草原を持ち上げる。各ステップの下には方法があり、そのすべての下を強みが通っている。']};
+document.getElementById('gonx').textContent=TR('Next: the futures I keep coming back to ↓','次へ:何度も戻ってくる未来 ↓');
+document.getElementById('gonx').addEventListener('click',function(){try{parent.postMessage({meadowNext:true},'*')}catch(e){}});
 var TI_moved=false,TI=-1,GLIDE=0,TPN=document.createElement('div');TPN.className='tpanel';TPN.id='tpanel';
 TPN.innerHTML='<div class="tp-head"><span class="tp-n"></span><span class="tp-k"></span></div><div class="tp-t"></div><div class="tp-row"></div><div class="tp-more"></div><div class="tp-nav"><button class="tp-b" data-d="-1">‹</button><button class="tp-go"></button><button class="tp-b" data-d="1">›</button></div>';
 (mob?room.parentNode.insertBefore(TPN,room.nextSibling):room.appendChild(TPN));
