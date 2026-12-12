@@ -503,6 +503,8 @@ html.mexp .mframe{position:fixed;inset:0;height:100svh;margin:0;z-index:9000;bac
   .procnav{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 4px}.procnav button{width:44px;height:44px;border-radius:50%;background:var(--pill);font-size:18px}
 }
 @media (min-width:721px){.gonext-meadow{display:none}}
+.cta{padding-bottom:40px}.cta .head h1{max-width:640px;text-wrap:balance}.ctab{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.cbtn{display:inline-flex;align-items:center;height:34px;padding:0 18px;border-radius:var(--radius);background:var(--pill);color:var(--ink);font-size:13px;text-decoration:none;transition:background .15s}.cbtn:hover{background:#e4e4e4}.cbtn.main{background:var(--lime)}.cbtn.main:hover{background:#a6ea00}.cbtn[hidden]{display:none}.csoc{display:flex;gap:10px;margin-top:26px;font-size:11.5px;color:var(--soft)}.csoc a{color:var(--soft);text-decoration:underline;text-underline-offset:2px}.csoc a:hover{color:var(--ink)}@media (max-width:720px){.ctab{display:grid}.cbtn{justify-content:center;height:40px}.csoc{justify-content:center}}
+.sndt.wait{animation:sndp 1.6s ease-in-out infinite}@keyframes sndp{0%,100%{box-shadow:0 0 0 0 rgba(183,255,0,.0)}50%{box-shadow:0 0 0 6px rgba(183,255,0,.55)}}
 
 /* ===== site nav (same as the rest of futuresupersonic.github.io) ===== */
 :root{--sn:66px}
@@ -512,7 +514,7 @@ html.mexp .mframe{position:fixed;inset:0;height:100svh;margin:0;z-index:9000;bac
 .snav a:hover,.snav a.on{background:var(--lime)}
 .snav .h{width:49.55%}.snav .g,.snav .w{width:24.4%}
 .snav .nl-s{display:none}
-.top{top:var(--sn)}
+.top{top:var(--sn);background:var(--bg);padding-top:8px;padding-bottom:8px}
 .xhead,.mhead{top:calc(70px + var(--sn))}
 .msec{padding-top:calc(130px + var(--sn))}.futsec{padding-top:calc(110px + var(--sn))}
 @media (max-width:720px){
@@ -593,7 +595,12 @@ html.mexp .snav{display:none}
     <details class="fold"><summary><span data-en="What I value" data-ja="大切にしていること"></span><i></i></summary><div class="vals" id="vals"></div></details>
     <details class="fold"><summary><span data-en="Ways I can help" data-ja="私にできること"></span><i></i></summary><div class="help" id="help"></div></details>
   </div>
-  <div class="foot"><a class="pill" href="#" data-en="← back to all projects" data-ja="← すべてのプロジェクトへ"></a><span class="pill" data-en="EN / JA — Tokyo" data-ja="EN / JA — 東京"></span></div>
+  <div class="msec cta" id="talk">
+    <div class="head reveal"><div class="kick" data-en="Send me a message, don't be shy." data-ja="気軽にメッセージをください。"></div><h1 data-en="Bring me a question you're stuck on." data-ja="行き詰まっている問いを、持ってきてください。"></h1><p class="lead" data-en="I reply to everyone, usually within two days." data-ja="どなたにも返信します。たいてい2日以内に。"></p></div>
+    <div class="ctab reveal"><a class="cbtn main" href="https://www.linkedin.com/in/benjaminlemar/" target="_blank" rel="noopener" data-en="Message me on LinkedIn ↗" data-ja="LinkedInでメッセージ ↗"></a><a class="cbtn" id="calBtn" href="#" target="_blank" rel="noopener" hidden data-en="Schedule a 30-minute intro ↗" data-ja="30分のイントロを予約 ↗"></a></div>
+    <div class="csoc reveal"><span data-en="also on" data-ja="ほかにも"></span><a href="https://instagram.com/benjaminlemar" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/benjaminlemar_" target="_blank" rel="noopener">X</a><a href="https://www.threads.com/@benjaminlemar" target="_blank" rel="noopener">Threads</a></div>
+  </div>
+  <div class="foot"><a class="pill" href="../index.html" data-en="← back to all projects" data-ja="← すべてのプロジェクトへ"></a><span class="pill" data-en="EN / JA — Tokyo" data-ja="EN / JA — 東京"></span></div>
 </section>
 
 <script src="three.min.js"></script>
@@ -1293,12 +1300,17 @@ var SND=(function(){
 (function(){var b=document.getElementById('sndT');if(!b)return;
   function ui(){var o=SND.isOn();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o?'true':'false')}
   b.onclick=function(){SND.toggle();ui();levels()};ui();
-  var EV=['pointerdown','touchend','click','keydown'],first=function(){if(SND.isOn()){SND.toggle(true);levels()}EV.forEach(function(n){removeEventListener(n,first,true)})};EV.forEach(function(n){addEventListener(n,first,true)});
-  /* on arrival: say sound is on and how to mute it */
-  var ah=document.createElement('div');ah.className='sndhint';ah.textContent=(document.documentElement.lang==='ja'?'音と一緒に体験 ・ タップでミュート':'Experience with sound · tap to mute');document.body.appendChild(ah);
-  if(SND.isOn()){setTimeout(function(){ah.classList.add('on')},1200);setTimeout(function(){ah.classList.remove('on')},9000)}
-  b.addEventListener('click',function(){ah.classList.remove('on')});
-  var MAP={explore:{breeze:.2},range:{breeze:.16},phases:{breeze:.14},meadow:{bloom:.5},futures:{orbit:.42},plain:{bloom:.05,orbit:.03}};
+  /* browsers only allow sound after the visitor's first tap, click or key press.
+     Until then: the sound button pulses and a hint says how to start it; the first touch starts it. */
+  var JA=document.documentElement.lang==='ja',ah=document.createElement('div');ah.className='sndhint';document.body.appendChild(ah);
+  var armed=SND.isOn(),skip=false,EV=['pointerdown','touchend','click','keydown'];
+  function first(e){if(!armed)return;armed=false;b.classList.remove('wait');EV.forEach(function(n){removeEventListener(n,first,true)});
+    if(e&&e.target&&b.contains(e.target))skip=true;SND.toggle(true);ui();levels();
+    ah.textContent=JA?'音と一緒に体験 ・ タップでミュート':'Experience with sound · tap to mute';ah.classList.add('on');setTimeout(function(){ah.classList.remove('on')},3500)}
+  if(armed){b.classList.add('wait');EV.forEach(function(n){addEventListener(n,first,true)});
+    ah.textContent=JA?'どこかをタップすると、音が流れます':'Tap anywhere to start the sound';setTimeout(function(){if(armed)ah.classList.add('on')},1200)}
+  var oc=b.onclick;b.onclick=function(ev){if(skip){skip=false;return}ah.classList.remove('on');oc.call(b,ev)};
+  var MAP={explore:{breeze:.2},range:{breeze:.16},phases:{breeze:.14},meadow:{bloom:.5},futures:{orbit:.42},plain:{bloom:.05,orbit:.03},talk:{bloom:.05,orbit:.03}};
   var last='';function levels(){var k=curSec||'explore';var mf=document.getElementById('meadow');if(mf){var r=mf.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)k='meadow'}
     if(document.documentElement.classList.contains('mexp'))k='meadow';if(k===last)return;last=k;SND.set(MAP[k]||{breeze:.15})}
   setInterval(function(){if(SND.isOn())levels()},500);
@@ -1325,7 +1337,7 @@ function buildPlain(){
 
 
 /* ================= movement between sections ================= */
-var SECS=[{id:'explore',en:'How I work',ja:'仕事の進め方'},{id:'range',en:'The range',ja:'領域'},{id:'phases',en:'From question to real',ja:'問いから、実物へ'},{id:'meadow',en:'How a project grows',ja:'プロジェクトの育ち方'},{id:'futures',en:'Possible futures',ja:'ありえる未来'},{id:'plain',en:'In plain text',ja:'テキストで見る'}];
+var SECS=[{id:'explore',en:'How I work',ja:'仕事の進め方'},{id:'range',en:'The range',ja:'領域'},{id:'phases',en:'From question to real',ja:'問いから、実物へ'},{id:'meadow',en:'How a project grows',ja:'プロジェクトの育ち方'},{id:'futures',en:'Possible futures',ja:'ありえる未来'},{id:'plain',en:'In plain text',ja:'テキストで見る'},{id:'talk',en:'Say hello',ja:'話しかける'}];
 var stageEl=document.getElementById('stage'),curSec='';
 function secY(id){var sh=scrolly.offsetHeight-stageEl.offsetHeight;
   if(id==='explore')return scrolly.offsetTop;if(id==='range')return scrolly.offsetTop+sh*.9;return document.getElementById(id).offsetTop-(mobile?52:70)}
@@ -1341,7 +1353,7 @@ function buildSecMenu(){secMenu.innerHTML='';SECS.forEach(function(sc,i){var b=d
 secBtn.onclick=function(e){e.stopPropagation();buildSecMenu();secMenu.classList.toggle('on');secBtn.classList.toggle('open')};
 document.addEventListener('click',function(){secMenu.classList.remove('on');secBtn.classList.remove('open')});
 document.addEventListener('click',function(e){var a=e.target.closest('a.blink,[data-go]');if(!a)return;e.preventDefault();smoothTo(secY(a.getAttribute('data-go')||a.getAttribute('href').slice(1)))});
-function updSec(){var y=scrollY,s_='explore';var later=['plain','futures','meadow'];for(var li=0;li<later.length;li++){if(y>=document.getElementById(later[li]).offsetTop-innerHeight*.45){s_=later[li];break}}if(s_!=='explore'){}else if(y>=document.getElementById('phases').offsetTop-innerHeight*.45)s_='phases';else if(P>(mobile?.42:.5))s_='range';
+function updSec(){var y=scrollY,s_='explore';var later=['talk','plain','futures','meadow'];for(var li=0;li<later.length;li++){if(y>=document.getElementById(later[li]).offsetTop-innerHeight*.45){s_=later[li];break}}if(s_!=='explore'){}else if(y>=document.getElementById('phases').offsetTop-innerHeight*.45)s_='phases';else if(P>(mobile?.42:.5))s_='range';
   document.getElementById('sidx').classList.toggle('hid',s_==='explore'||s_==='range');
   if(s_!==curSec){curSec=s_;buildSidx();var sc=SECS.find(function(x){return x.id===s_});var nm=document.getElementById('secName');nm.style.opacity=0;setTimeout(function(){nm.textContent=sc[LANG];nm.style.opacity=1},160)}}
 document.getElementById('secName').style.transition='opacity .16s';
