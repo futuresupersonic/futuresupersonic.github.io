@@ -1,0 +1,46 @@
+/* PLACEHOLDER CONTENT — transcribed from Hyperact's "A blueprint for modern product development" for layout only. Replace with Ben's own content before publishing. */
+window.BP={
+ steps:[{id:'capture',t:'Capture',pr:'Later',x0:-31,x1:-18.5},{id:'discovery',t:'Discovery',pr:'Next',x0:-17.5,x1:1.8},{id:'delivery',t:'Delivery',pr:'Now',x0:2.2,x1:20},{id:'rollout',t:'Rollout',pr:'Now',x0:20,x1:31}],
+ status:[['Triage',-29],['Backlog',-25],['Ready for discovery',-22.5],['Discovery',-17],['Review',-0.5],['Elaboration',2.6],['Ready for dev',4.6],['Development',6.6],['Pull request',11.5],['Ready for release',15.5],['Private beta',18.6],['Public beta',20.4],['General availability',27]],
+ cols:{
+  capture:{obj:'Identify, capture, and prioritise opportunities',time:'Continuous',
+   act:['Exploratory research and analysis','Capturing feedback','Triage','Backlog refinement','Roadmap prioritisation','Product strategy formation'],
+   inp:['Customer feedback','Bugs and technical debt','Product analytics and observability','Leadership directives','Sales and customer success requests','Competitor moves and market trends'],
+   out:['A prioritised roadmap and backlog of opportunities worth exploring in more depth']},
+  problem:{obj:'Understand and frame the problem more clearly',time:'Feature: 0–2 weeks · Complex product: 2–4 months',
+   act:['Explanatory market and user research, and data analysis','Problem framing','Documenting the "as-is"','Hypothesis development'],
+   inp:['A prioritised idea or problem to solve'],
+   out:['Problem statements','User needs / jobs to be done','Service blueprints','User journey maps','Personas','Hypotheses']},
+  solution:{obj:'Test the value, viability, and feasibility of an opportunity',time:'Feature: 0–2 weeks · Complex product: 2–4 months',
+   act:['Evaluative user research','User story mapping','Product design and prototyping','Technical solution design','Technical prototyping and spiking','User testing','Proposition development','Product canvas development'],
+   inp:['Framed problem / opportunity','Research and insights','Product canvas'],
+   out:['High-level architecture diagrams','Agreement to move into delivery','Business case (if needed)','Prototypes','User story map','Value proposition statement','Product canvas']},
+  design:{obj:'Build and release working software and test the usability of a solution',time:'Feature: 1–4 weeks · Complex product: 3–6 months',
+   act:['Detailed user story elaboration','Product design and prototyping'],
+   inp:['Prioritised and validated ideas','Prototypes','User story map','High-level architecture diagrams'],
+   out:['Detailed, sequenced user stories','Detailed prototypes']},
+  engineering:{obj:'Gather feedback from a selected cohort of users and address issues',time:'Feature: 1–4 weeks · Complex product: 3–6 months',
+   act:['Trunk-based, test-driven development','QA','CI/CD','Sales, support, and marketing enablement','Release planning'],
+   inp:['User stories','Acceptance criteria','Non-functional requirements','Definitions of "done" and "ready"'],
+   out:['Working software','Deployment pipelines','Automated tests','Lightweight documentation','Monitoring tools','Instrumented analytics']},
+  release:{obj:'Roll out and refine any issues at scale',time:'Feature: 1–2 weeks · Complex product: 2–4 months',
+   act:['Collecting user feedback','Refinement and iteration','Performance analysis','Monitoring and reporting'],
+   inp:['Working software','Release plan','Feature flag configuration','Monitoring setup'],
+   out:['Release notes','Documentation','Training materials','Marketing and sales collateral','Product analytics','Customer feedback','Performance metrics']},
+  scale:{obj:'Maximise the return on investment',time:'Feature: 1–2 weeks · Complex product: 2–4 months',
+   act:['Performance analysis','Optimisation','Support and maintenance','Customer success','Sales and marketing'],
+   inp:['Working software with no known P1 or P2 bugs','Training material','Documentation'],
+   out:['Working software with no known bugs that meets performance standards','Comprehensive documentation','Full enablement to support, sell, and market the product','Full enablement of product analytics and observability','Regular cadence of performance review']}
+ },
+ focus:[
+  {id:'opportunity',t:'Opportunity',step:'capture',col:['capture'],x:-21.5,z:0,lead:'Seeds arrive on the wind. Most are noticed, a few are kept.'},
+  {id:'research',t:'Problem research',step:'discovery',col:['problem'],x:-14.4,z:0,lead:'The roots spread wide: look at everything around the problem before deciding what it is.'},
+  {id:'definition',t:'Problem definition',step:'discovery',col:['problem'],x:-10.1,z:0,lead:'The roots draw back in to one point: a problem framed clearly enough to work on.'},
+  {id:'ideation',t:'Solution ideation',step:'discovery',col:['solution'],x:-5.4,z:0,lead:'Many sprouts at once: as many directions as possible, made quickly.'},
+  {id:'validation',t:'Solution validation',step:'discovery',col:['solution'],x:-1.1,z:0,lead:'Most sprouts fade. The ones that hold up to testing keep growing.'},
+  {id:'design',t:'Solution design',step:'delivery',col:['design'],x:3.4,z:0,lead:'The stem and leaves take shape: the solution is designed in detail.'},
+  {id:'engineering',t:'Solution engineering',step:'delivery',col:['engineering'],x:10.5,z:0,lead:'The stem strengthens: built, tested and made ready to release.'},
+  {id:'viable',t:'Viable solution',step:'delivery',col:['engineering'],x:21.6,z:0,lead:'The bud: a solution that works, is wanted, and can be supported.'},
+  {id:'rollout',t:'Rollout & continuous improvement',step:'rollout',col:['release','scale'],x:26.6,z:0,lead:'The bloom spreads, and its seeds become the next opportunities.'}
+ ]
+};
