@@ -1295,7 +1295,7 @@ var SND=(function(){
   b.onclick=function(){SND.toggle();ui();levels()};ui();
   var EV=['pointerdown','touchend','click','keydown'],first=function(){if(SND.isOn()){SND.toggle(true);levels()}EV.forEach(function(n){removeEventListener(n,first,true)})};EV.forEach(function(n){addEventListener(n,first,true)});
   /* on arrival: say sound is on and how to mute it */
-  var ah=document.createElement('div');ah.className='sndhint';ah.textContent=(document.documentElement.lang==='ja'?'音ありがおすすめ ・ タップでミュート':'Best with sound · tap to mute');document.body.appendChild(ah);
+  var ah=document.createElement('div');ah.className='sndhint';ah.textContent=(document.documentElement.lang==='ja'?'音と一緒に体験 ・ タップでミュート':'Experience with sound · tap to mute');document.body.appendChild(ah);
   if(SND.isOn()){setTimeout(function(){ah.classList.add('on')},1200);setTimeout(function(){ah.classList.remove('on')},9000)}
   b.addEventListener('click',function(){ah.classList.remove('on')});
   var MAP={explore:{breeze:.2},range:{breeze:.16},phases:{breeze:.14},meadow:{bloom:.5},futures:{orbit:.42},plain:{bloom:.05,orbit:.03}};
