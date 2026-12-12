@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tright{display:flex;gap:6px;align-items:center}
 .sndt{height:25px;width:34px;border-radius:var(--radius);background:var(--pill);color:var(--soft);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
 .sndt .w1,.sndt .w2{display:none}.sndt.on{background:var(--lime);color:var(--ink)}.sndt.on .w1,.sndt.on .w2{display:inline}.sndt.on .x{display:none}
-.sndhint{position:fixed;right:var(--g,30px);top:44px;z-index:80;background:var(--ink);color:#fff;font-size:12px;border-radius:14px;padding:5px 11px;opacity:0;transform:translateY(-4px);transition:.4s;pointer-events:none}.sndhint.on{opacity:1;transform:none}
+.sndhint{position:fixed;right:var(--g,30px);top:calc(var(--sn,0px) + 44px);z-index:80;background:var(--ink);color:#fff;font-size:12px;border-radius:14px;padding:5px 11px;opacity:0;transform:translateY(-4px);transition:.4s;pointer-events:none}.sndhint.on{opacity:1;transform:none}
 .lang button{height:21px;padding:0 9px;border-radius:var(--radius);color:var(--soft)}
 .lang button.on{background:#fff;color:var(--ink)}
 .kick{color:var(--soft);margin-bottom:8px}
@@ -1248,10 +1248,10 @@ function makeESW(host,o){
   var _r=refreshUI;refreshUI=function(){_r();e.sync()};var on=false,t0=0;
   window.ESW={tick:function(tm){var v=mobile&&tm<.06&&document.getElementById('scrolly').getBoundingClientRect().top<innerHeight*.5;if(v!==on){on=v;st.classList.toggle('eswon',v);if(v){e.sync();setTimeout(e.nudge,1200)}}}};
 })();
-/* ---- ambient sound: generated live, off until the visitor turns it on ---- */
+/* ---- ambient sound: generated live, on by default (starts at the visitor's first tap or click; browsers need that), remembers a mute ---- */
 var SND=(function(){
   var AC=null,OUT=null,REV=null,on=false,scenes={},want={},calls=0;
-  try{on=localStorage.getItem('fssSound')==='1'}catch(e){}
+  on=true;try{if(localStorage.getItem('fssSound')==='0')on=false}catch(e){}
   function ctx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=0;OUT.connect(AC.destination);
     REV=AC.createConvolver();var len=AC.sampleRate*3.5,ir=AC.createBuffer(2,len,AC.sampleRate);for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}REV.buffer=ir;var rg=AC.createGain();rg.gain.value=.9;REV.connect(rg);rg.connect(OUT)}
     if(AC.state==='suspended')AC.resume();return AC}
@@ -1293,7 +1293,11 @@ var SND=(function(){
 (function(){var b=document.getElementById('sndT');if(!b)return;
   function ui(){var o=SND.isOn();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o?'true':'false')}
   b.onclick=function(){SND.toggle();ui();levels()};ui();
-  var first=function(){if(SND.isOn())SND.toggle(true);removeEventListener('pointerdown',first,true)};addEventListener('pointerdown',first,true);
+  var EV=['pointerdown','touchend','click','keydown'],first=function(){if(SND.isOn()){SND.toggle(true);levels()}EV.forEach(function(n){removeEventListener(n,first,true)})};EV.forEach(function(n){addEventListener(n,first,true)});
+  /* on arrival: say sound is on and how to mute it */
+  var ah=document.createElement('div');ah.className='sndhint';ah.textContent=(document.documentElement.lang==='ja'?'音ありがおすすめ ・ タップでミュート':'Best with sound · tap to mute');document.body.appendChild(ah);
+  if(SND.isOn()){setTimeout(function(){ah.classList.add('on')},1200);setTimeout(function(){ah.classList.remove('on')},9000)}
+  b.addEventListener('click',function(){ah.classList.remove('on')});
   var MAP={explore:{breeze:.2},range:{breeze:.16},phases:{breeze:.14},meadow:{bloom:.5},futures:{orbit:.42},plain:{bloom:.05,orbit:.03}};
   var last='';function levels(){var k=curSec||'explore';var mf=document.getElementById('meadow');if(mf){var r=mf.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)k='meadow'}
     if(document.documentElement.classList.contains('mexp'))k='meadow';if(k===last)return;last=k;SND.set(MAP[k]||{breeze:.15})}
