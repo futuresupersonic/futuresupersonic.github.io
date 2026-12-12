@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>how I work — rock map</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>process — how I think — benjamin lemar</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -504,7 +503,30 @@ html.mexp .mframe{position:fixed;inset:0;height:100svh;margin:0;z-index:9000;bac
   .procnav{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 4px}.procnav button{width:44px;height:44px;border-radius:50%;background:var(--pill);font-size:18px}
 }
 @media (min-width:721px){.gonext-meadow{display:none}}
+
+/* ===== site nav (same as the rest of futuresupersonic.github.io) ===== */
+:root{--sn:66px}
+.snav{position:fixed;left:0;right:0;top:0;z-index:60;background:var(--bg);padding:42px 0 0;height:66px;box-sizing:border-box}
+.snav .snc{max-width:1332px;margin:0 auto;padding:0 30px;display:flex;gap:11px}
+.snav a{display:inline-flex;align-items:center;height:25px;padding:0 10px;border-radius:45px;background:#eeeeee;color:var(--ink);font-size:12px;letter-spacing:-.05px;white-space:nowrap;text-decoration:none;overflow:hidden;transition:background .12s}
+.snav a:hover,.snav a.on{background:var(--lime)}
+.snav .h{width:49.55%}.snav .g,.snav .w{width:24.4%}
+.snav .nl-s{display:none}
+.top{top:var(--sn)}
+.xhead,.mhead{top:calc(70px + var(--sn))}
+.msec{padding-top:calc(130px + var(--sn))}.futsec{padding-top:calc(110px + var(--sn))}
+@media (max-width:720px){
+  :root{--sn:74px}
+  .snav{padding:42px 0 0;height:74px}
+  .snav .snc{padding:0 12px;gap:8px}
+  .snav .h{width:auto;flex:1 1 0;min-width:0}.snav .g,.snav .w{width:auto;flex:0 0 auto}
+  .snav .nl-f{display:none}.snav .nl-s{display:inline}
+  .xhead,.mhead{top:calc(52px + var(--sn))}
+  .msec{padding-top:calc(80px + var(--sn))}.futsec{padding-top:calc(60px + var(--sn))}
+}
+html.mexp .snav{display:none}
 </style></head><body>
+<nav class="snav" aria-label="site"><div class="snc"><a class="h" href="../index.html"><span class="nl-f">benjamin lemar</span><span class="nl-s">benjamin lemar</span></a><a class="g" href="../garden.html"><span class="nl-f">futuresupersonic garden</span><span class="nl-s">futuresupersonic</span></a><a class="w on" href="./"><span class="nl-f">process — how I think</span><span class="nl-s">how I think</span></a></div></nav>
 <div class="top"><span class="secwrap"><button class="pill secbtn" id="secBtn"><span id="secName"></span><i>▾</i></button><div class="secmenu" id="secMenu"></div></span><span class="tright"><button class="sndt" id="sndT" aria-label="sound" aria-pressed="false"><svg viewBox="0 0 16 12" width="16" height="12"><path d="M1 4h3l4-3v10L4 8H1z" fill="currentColor"/><path class="w1" d="M10.5 3.5c1 .8 1 4.2 0 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="w2" d="M12.5 1.8c2 1.6 2 6.8 0 8.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="x" d="M10.5 4l4 4M14.5 4l-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button><span class="lang"><button data-l="en" class="on">EN</button><button data-l="ja">JA</button></span></span></div>
 
 <nav class="sidx" id="sidx"></nav>

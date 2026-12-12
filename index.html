@@ -1044,6 +1044,10 @@ a.pill.conf.title-bar > span { pointer-events: none; }
     max-width: 100%;
   }
 }
+
+/* nav labels: long on desktop, short on phones */
+.nl-s{display:none}
+@media (max-width:720px){.nl-f{display:none}.nl-s{display:inline}}
 </style>
 <style>
 /* phones: focused case studies as tap-to-open pills */
@@ -1165,8 +1169,8 @@ a.pill.conf.title-bar > span { pointer-events: none; }
   <div class="container">
     <nav class="nav-row">
       <a class="nav-pill home" href="index.html"><span class="name-full">benjamin lemar</span><span class="name-short">benjamin lemar</span></a>
-      <a class="nav-pill nav-experiments" href="garden.html">garden</a>
-      <a class="nav-pill nav-fss" href="futuresupersonic.html">futuresupersonic</a>
+      <a class="nav-pill nav-experiments" href="garden.html"><span class="nl-f">futuresupersonic garden</span><span class="nl-s">futuresupersonic</span></a>
+      <a class="nav-pill nav-fss" href="how-i-work/"><span class="nl-f">process — how I think</span><span class="nl-s">how I think</span></a>
     </nav>
   </div>
 </header>

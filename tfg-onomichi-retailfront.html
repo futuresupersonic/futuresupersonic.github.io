@@ -364,6 +364,10 @@ img, video { display: block; max-width: 100%; height: auto; }
   .cs-fab-btn{ width:40px; height:40px; }
 }
 
+
+/* nav labels: long on desktop, short on phones */
+.nl-s{display:none}
+@media (max-width:720px){.nl-f{display:none}.nl-s{display:inline}}
 </style>
 </head>
 <body>
@@ -375,8 +379,8 @@ img, video { display: block; max-width: 100%; height: auto; }
   <div class="container">
     <nav class="nav-row" aria-label="primary">
       <a class="nav-pill home" href="index.html"><span class="name-full">benjamin lemar</span><span class="name-short">benjamin lemar</span></a>
-      <a class="nav-pill nav-practice" href="garden.html">garden</a>
-      <a class="nav-pill nav-fss" href="futuresupersonic.html">futuresupersonic</a>
+      <a class="nav-pill nav-practice" href="garden.html"><span class="nl-f">futuresupersonic garden</span><span class="nl-s">futuresupersonic</span></a>
+      <a class="nav-pill nav-fss" href="how-i-work/"><span class="nl-f">process — how I think</span><span class="nl-s">how I think</span></a>
     </nav>
   </div>
 </header>
@@ -640,8 +644,8 @@ img, video { display: block; max-width: 100%; height: auto; }
   <button type="button" class="cs-fab-btn cs-fab-toggle" aria-label="menu" aria-expanded="false">+</button>
   <div class="cs-fab-menu" role="menu">
     <a class="nav-pill" role="menuitem" href="index.html">benjamin lemar</a>
-    <a class="nav-pill" role="menuitem" href="garden.html">garden</a>
-    <a class="nav-pill" role="menuitem" href="futuresupersonic.html">futuresupersonic</a>
+    <a class="nav-pill" role="menuitem" href="garden.html">futuresupersonic garden</a>
+    <a class="nav-pill" role="menuitem" href="how-i-work/">process — how I think</a>
   </div>
   <button type="button" class="cs-fab-btn cs-fab-up" aria-label="scroll to top">↑</button>
   <button type="button" class="cs-fab-btn cs-fab-down" aria-label="scroll to bottom">↓</button>

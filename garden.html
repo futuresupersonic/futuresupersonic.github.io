@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
-<title>garden — benjamin lemar</title>
+<title>futuresupersonic garden — benjamin lemar</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -598,6 +598,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 /* ---- Card-style content blocks (JKane-inspired) ---- */
+.fss-film { margin-bottom: 12px; }
+.fss-film video { display:block; width:100%; border-radius: 18px; background:#111; cursor:pointer; }
+.fss-film .fss-line { margin-top: 10px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,0.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13px; line-height: 1.45; color: var(--text); }
 .card-block {
   background: rgba(255,255,255,0.96);
   -webkit-backdrop-filter: blur(10px);
@@ -2132,6 +2135,10 @@ a.cvp-proj:hover { background: #f0ecec; }
   opacity: 0;
   transition: opacity 500ms var(--ease-1);
 }
+
+/* nav labels: long on desktop, short on phones */
+.nl-s{display:none}
+@media (max-width:720px){.nl-f{display:none}.nl-s{display:inline}}
 </style>
 </head>
 
@@ -2142,8 +2149,8 @@ a.cvp-proj:hover { background: #f0ecec; }
     <div class="container">
       <nav class="nav-row" aria-label="primary">
         <a class="nav-pill home" href="index.html"><span class="name-full">benjamin lemar</span><span class="name-short">benjamin lemar</span></a>
-        <a class="nav-pill nav-practice is-active" href="garden.html">garden</a>
-        <a class="nav-pill nav-fss" href="futuresupersonic.html">futuresupersonic</a>
+        <a class="nav-pill nav-practice is-active" href="garden.html"><span class="nl-f">futuresupersonic garden</span><span class="nl-s">futuresupersonic</span></a>
+        <a class="nav-pill nav-fss" href="how-i-work/"><span class="nl-f">process — how I think</span><span class="nl-s">how I think</span></a>
       </nav>
     </div>
   </header>
@@ -2643,6 +2650,7 @@ a.cvp-proj:hover { background: #f0ecec; }
         closeOverlay();                       // close invaders if open
         expandChildren(node, p);              // orbit child pop-out (sets parent is-active)
         openSide(node.label, cardsFor(node)); // copy section pop-out on the right
+        if (node.id === 'fss') playFssFilm();
       }
     }
     idleTimer = 0;
@@ -2801,8 +2809,17 @@ a.cvp-proj:hover { background: #f0ecec; }
     // slide the whole constellation left so it sits beside the cards
     universe.classList.add('is-shifted');
   }
+  function playFssFilm() {
+    const v = document.getElementById('fssVid'); if (!v) return;
+    v.muted = false;
+    const pr = v.play();
+    if (pr && pr.catch) pr.catch(() => { v.muted = true; v.play().catch(() => {}); });
+    v.addEventListener('click', () => { if (v.paused) { v.play(); } else if (v.muted) { v.muted = false; } else { v.pause(); } });
+  }
+  function pauseFssFilm() { const v = document.getElementById('fssVid'); if (v) v.pause(); }
   function closeSide() {
     stopClock();
+    pauseFssFilm();
     stopCvClock();
     pauseIPod();
     // fade the cards out, then clear
@@ -2851,6 +2868,12 @@ a.cvp-proj:hover { background: #f0ecec; }
 
   // Content registry: maps node id (or child node) to an array of card descriptors.
   function cardsFor(node) {
+    // futuresupersonic: the film first, with the one line that explains the name
+    if (node.id === 'fss' && !node._noFilm) {
+      const film = `<div class="fss-film"><video id="fssVid" src="video/futuresupersonic.mp4" playsinline preload="auto"></video><div class="fss-line">A creative vehicle exploring the intersection of culture, technology, systems, and human experience.</div></div>`;
+      node._noFilm = true; const rest = cardsFor(node); node._noFilm = false;
+      return film + rest;
+    }
     // ABOUT ME is handled by its own rich panel (openAboutPanel), not here.
     const intro = `<div class="card-block"><div class="ct">${titleFor(node.id) || node.label}</div><div class="cb">${bodyFor(node.id)}</div></div>`;
     // Only the reference / link collections show a list under the copy.
@@ -2963,7 +2986,7 @@ a.cvp-proj:hover { background: #f0ecec; }
       'previous identities': { m: 'Future Command Design Office', b: [`Before this site there was Future Command, my own studio. It worked mostly with hotels, shops and makers across Hiroshima and the Chūgoku region.`, `That includes the Kissa Shima lemon cake packaging on Miyajima, which received an Honourable Mention at Hiroshima ADC 2018 and is still in use.`] },
     },
     fss: {
-      'independent creative practice': { m: 'futuresupersonic', b: `futuresupersonic is the name I make things under when there is no client. It covers objects, apparel, writing and prototypes, and it is where most of my long-term research lives.`, href: 'futuresupersonic.html', link: 'visit futuresupersonic' },
+      'independent creative practice': { m: 'futuresupersonic', b: `futuresupersonic is the name I make things under when there is no client. It covers objects, apparel, writing and prototypes, and it is where most of my long-term research lives.` },
       'SUZURI': { m: 'Apparel · print on demand', b: `futuresupersonic tees and small objects, printed on demand through SUZURI in Japan. Nothing sits in a warehouse. Each piece is made when someone orders it.`, img: 'images/fss-tees-1.jpg', link: 'open SUZURI' },
       'publications': { m: 'Essays · Substack', b: `Essays and printed matter. The most recent asks what comes after letting AI write our words: whether we should also let it rearrange our thoughts.`, href: 'https://substack.com/@futuresupersonic', link: 'read on Substack' },
       'objects': { m: 'In development', b: `Physical things that carry an idea. Right now that means functional, 3D-printed objects for the home, starting with lighting and small furniture.` },
@@ -3813,6 +3836,17 @@ a.cvp-proj:hover { background: #f0ecec; }
       if (!universeOpen) openUniverse();
       else collapseUniverse();
     });
+  }
+
+  // garden.html?open=fss (the old futuresupersonic.html address lands here): open the garden and the futuresupersonic film
+  if (/[?&]open=fss\b/.test(location.search)) {
+    let tries = 0;
+    (function openFss() {
+      const p = pills.find(q => q.node.id === 'fss');
+      if (!p) { if (tries++ < 40) setTimeout(openFss, 250); return; }
+      if (!universeOpen) openUniverse();
+      setTimeout(() => handlePillClick(p.node, p.el), 900);
+    })();
   }
 
   // HUD re-appears on hover near bottom — only when universe is open

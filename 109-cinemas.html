@@ -23,6 +23,10 @@
   .case-sub { color: rgba(43,23,3,0.45); font-size: 13px; margin-bottom: 40px; }
   .back-link { display: inline-flex; align-items: center; height: 25px; padding: 0 12px; border-radius: var(--radius); background: var(--pill-bg); color: var(--text); text-decoration: none; font: inherit; font-size: 13px; transition: background .25s ease; }
   .back-link:hover { background: var(--accent); }
+
+/* nav labels: long on desktop, short on phones */
+.nl-s{display:none}
+@media (max-width:720px){.nl-f{display:none}.nl-s{display:inline}}
 </style>
 </head>
 <body>
@@ -30,8 +34,8 @@
   <div class="container">
     <nav class="nav-row">
       <a class="nav-pill home" href="index.html">benjamin lemar</a>
-      <a class="nav-pill nav-practice" href="garden.html">garden</a>
-      <a class="nav-pill nav-fss" href="futuresupersonic.html">futuresupersonic</a>
+      <a class="nav-pill nav-practice" href="garden.html"><span class="nl-f">futuresupersonic garden</span><span class="nl-s">futuresupersonic</span></a>
+      <a class="nav-pill nav-fss" href="how-i-work/"><span class="nl-f">process — how I think</span><span class="nl-s">how I think</span></a>
     </nav>
   </div>
 </header>
