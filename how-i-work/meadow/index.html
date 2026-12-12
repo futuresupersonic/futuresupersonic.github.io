@@ -16,7 +16,7 @@ h1{font-weight:400;font-size:clamp(26px,3vw,38px);letter-spacing:-.6px;line-heig
 .room canvas.dragging{cursor:grabbing}
 .ui{position:absolute;z-index:3;display:flex;gap:6px;align-items:center}
 .ui.br{right:0;bottom:14px}.ui.bl{left:0;bottom:18px}
-#gonx{display:none}html.embed:not(.mob) #gonx{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:#b7ff00;color:rgb(43,23,3);font-size:12px;border:0;cursor:pointer}html.embed:not(.mob) .ui.bl{bottom:14px}html.embed:not(.mob) .ui.bl .hint{position:absolute;left:0;bottom:42px;white-space:nowrap}html.embed:not(.mob) .tpanel:not(.top){bottom:74px}
+#gonx{display:none}html.embed:not(.mob) #gonx{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:#b7ff00;color:rgb(43,23,3);font-size:12px;border:0;cursor:pointer}html.embed:not(.mob) .ui.bl,html.embed:not(.mob) .ui.br{bottom:auto;top:calc(100% + 15px)}html.embed:not(.mob) .ui.bl .hint{position:absolute;left:0;bottom:calc(100% + 21px);white-space:nowrap}html.embed:not(.mob) .tpanel:not(.top){bottom:30px}
 
 .ui button{height:32px;min-width:32px;padding:0 14px;border-radius:var(--radius);background:rgba(255,255,255,.94);box-shadow:0 4px 18px rgba(43,23,3,.08);font-size:12px}
 .ui button.big{font-size:16px;padding:0}.ui button.on{background:var(--ink);color:#fff}
