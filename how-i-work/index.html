@@ -503,7 +503,21 @@ html.mexp .mframe{position:fixed;inset:0;height:100svh;margin:0;z-index:9000;bac
   .procnav{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 4px}.procnav button{width:44px;height:44px;border-radius:50%;background:var(--pill);font-size:18px}
 }
 @media (min-width:721px){.gonext-meadow{display:none}}
-.cta{padding-bottom:40px}.cta .head h1{max-width:640px;text-wrap:balance}.ctab{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.cbtn{display:inline-flex;align-items:center;height:34px;padding:0 18px;border-radius:var(--radius);background:var(--pill);color:var(--ink);font-size:13px;text-decoration:none;transition:background .15s}.cbtn:hover{background:#e4e4e4}.cbtn.main{background:var(--lime)}.cbtn.main:hover{background:#a6ea00}.cbtn[hidden]{display:none}.csoc{display:flex;gap:10px;margin-top:26px;font-size:11.5px;color:var(--soft)}.csoc a{color:var(--soft);text-decoration:underline;text-underline-offset:2px}.csoc a:hover{color:var(--ink)}@media (max-width:720px){.ctab{display:grid}.cbtn{justify-content:center;height:40px}.csoc{justify-content:center}}
+.cta{padding-bottom:40px}
+.lens{margin-top:14px;max-width:340px}
+.ltr{position:relative;height:40px;border-radius:20px;background:var(--pill);box-shadow:inset 0 0 0 .75px rgba(255,255,255,.8),inset 0 1px 2px rgba(43,23,3,.08);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:background .3s}
+.ltr:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.ltx{position:absolute;left:44px;top:0;line-height:40px;white-space:nowrap;font-size:12.5px;color:var(--ink)}
+.lkn{position:absolute;top:3px;left:3px;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#f1f3f5;box-shadow:0 1px 1px rgba(40,50,60,.12),0 4px 9px -2px rgba(40,50,60,.28),inset 0 0 0 1px rgba(255,255,255,.8),inset 0 -2px 4px rgba(90,100,112,.12);will-change:transform}
+.lmg{position:absolute;top:0;white-space:nowrap;line-height:34px;font-size:12.5px;transform-origin:0 50%;color:var(--ink)}
+.lsh{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.55) 0 12%,rgba(255,255,255,0) 30%,rgba(230,235,240,.35) 100%)}
+.llp{position:absolute;right:13px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:rgba(60,66,72,.35);transition:background .2s,box-shadow .2s}
+.lens.lit .llp{background:#c9ff4a;box-shadow:0 0 4px 2px rgba(196,255,70,.7)}
+.lens.lit .ltr{background:#e9f7c6}
+.lhi{margin-top:7px;font-size:11px;color:var(--soft);padding-left:14px}
+.lhi i{font-style:normal}.lhi i+i,.lens.ok .lhi i:first-child{display:none}.lens.ok .lhi i+i{display:inline}
+@media (max-width:720px){.lens{max-width:none}.lhi{text-align:center;padding:0}}
+.cta .head h1{max-width:640px;text-wrap:balance}.ctab{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.cbtn{display:inline-flex;align-items:center;height:34px;padding:0 18px;border-radius:var(--radius);background:var(--pill);color:var(--ink);font-size:13px;text-decoration:none;transition:background .15s}.cbtn:hover{background:#e4e4e4}.cbtn.main{background:var(--lime)}.cbtn.main:hover{background:#a6ea00}.cbtn[hidden]{display:none}.csoc{display:flex;gap:10px;margin-top:26px;font-size:11.5px;color:var(--soft)}.csoc a{color:var(--soft);text-decoration:underline;text-underline-offset:2px}.csoc a:hover{color:var(--ink)}@media (max-width:720px){.ctab{display:grid}.cbtn{justify-content:center;height:40px}.csoc{justify-content:center}}
 .sndt.wait{animation:sndp 1.6s ease-in-out infinite}@keyframes sndp{0%,100%{box-shadow:0 0 0 0 rgba(183,255,0,.0)}50%{box-shadow:0 0 0 6px rgba(183,255,0,.55)}}
 
 /* ===== site nav (same as the rest of futuresupersonic.github.io) ===== */
@@ -598,6 +612,7 @@ html.mexp .snav{display:none}
   <div class="msec cta" id="talk">
     <div class="head reveal"><div class="kick" data-en="Send me a message, don't be shy." data-ja="気軽にメッセージをください。"></div><h1 data-en="Bring me a question you're stuck on." data-ja="行き詰まっている問いを、持ってきてください。"></h1><p class="lead" data-en="I reply to everyone, usually within two days." data-ja="どなたにも返信します。たいてい2日以内に。"></p></div>
     <div class="ctab reveal"><a class="cbtn main" href="https://www.linkedin.com/in/benjaminlemar/" target="_blank" rel="noopener" data-en="Message me on LinkedIn ↗" data-ja="LinkedInでメッセージ ↗"></a><a class="cbtn" id="calBtn" href="#" target="_blank" rel="noopener" hidden data-en="Schedule a 30-minute intro ↗" data-ja="30分のイントロを予約 ↗"></a></div>
+    <div class="lens reveal"><div class="ltr" id="ltr" role="button" tabindex="0" aria-label="Copy email address hello@futuresupersonic.studio"><span class="ltx" id="ltx">hello@futuresupersonic.studio</span><i class="llp"></i><div class="lkn" id="lkn"><span class="lmg" id="lmg">hello@futuresupersonic.studio</span><span class="lsh"></span></div></div><div class="lhi" id="lhi"><i data-en="slide or tap to copy my email" data-ja="スライドかタップでメールをコピー"></i><i data-en="copied — paste it anywhere" data-ja="コピーしました"></i></div></div>
     <div class="csoc reveal"><span data-en="also on" data-ja="ほかにも"></span><a href="https://instagram.com/benjaminlemar" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/benjaminlemar_" target="_blank" rel="noopener">X</a><a href="https://www.threads.com/@benjaminlemar" target="_blank" rel="noopener">Threads</a></div>
   </div>
   <div class="foot"><a class="pill" href="../index.html" data-en="← back to all projects" data-ja="← すべてのプロジェクトへ"></a><span class="pill" data-en="EN / JA — Tokyo" data-ja="EN / JA — 東京"></span></div>
@@ -1374,4 +1389,29 @@ function setLang(l){LANG=l;var mf=document.getElementById('meadowFrame');if(mf&&
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
 mobile=innerWidth<=720;setLang('en');onScroll();requestAnimationFrame(loop);
 })();
-</script></body></html>
+</script><script>
+(function(){
+var E='hello@futuresupersonic.studio',tr=document.getElementById('ltr');if(!tr)return;
+var kn=document.getElementById('lkn'),mg=document.getElementById('lmg'),tx=document.getElementById('ltx'),box=tr.parentNode;
+var S=1.7,x=0,max=0,cw=7,lastC=-1,drag=null,done=0,anim;
+function meas(){max=tr.clientWidth-40;cw=tx.offsetWidth/E.length||7}
+function muted(){try{return localStorage.getItem('fssSound')==='0'}catch(e){return false}}
+var ac,mo;function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function tk(t0,fc,p,de,q){if(muted())return;try{var a=ctx(),t=a.currentTime+.005+t0,b=a.createBuffer(1,a.sampleRate*.04,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;if(!mo){mo=a.createGain();mo.gain.value=.16;mo.connect(a.destination)}var n=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();n.buffer=b;f.type='bandpass';f.frequency.value=fc;f.Q.value=q;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+.001);g.gain.exponentialRampToValueAtTime(.0001,t+.001+de);n.connect(f);f.connect(g);g.connect(mo);n.start(t);n.stop(t+de+.02)}catch(e){}}
+function bz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function place(){kn.style.transform='translateX('+x+'px)';mg.style.left=(17-(x-22)*S)+'px'}
+function set(v,quiet){x=Math.max(0,Math.min(max,v));place();var i=Math.floor((x-22)/cw);if(!quiet&&i!==lastC&&i>=0&&i<E.length){lastC=i;tk(0,3000+Math.random()*600,.05,.006,8);bz(3)}if(x>=max&&!done)lock()}
+function copy(){try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(E).catch(fb);return}}catch(e){}fb()}function fb(){var t=document.createElement('textarea');t.value=E;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
+function lock(){done=1;tk(0,4000,.025,.006,9);tk(.08,4000,.02,.006,9);tk(.2,2400,.14,.018,5);bz([6,40,10]);copy();box.classList.add('lit','ok');setTimeout(function(){box.classList.remove('lit');back(function(){box.classList.remove('ok')})},2400)}
+function back(cb){cancelAnimationFrame(anim);var s=x,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/450);x=s*(1-(1-Math.pow(1-k,3)));place();if(k<1)anim=requestAnimationFrame(f);else{done=0;lastC=-1;if(cb)cb()}})(t0)}
+function auto(){meas();cancelAnimationFrame(anim);var t0=performance.now(),s=x;(function f(t){var k=Math.min(1,(t-t0)/1300),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;set(s+(max-s)*e);if(k<1&&!done)anim=requestAnimationFrame(f)})(t0)}
+tr.addEventListener('pointerdown',function(e){if(done)return;meas();cancelAnimationFrame(anim);drag={x0:e.clientX,y0:e.clientY,v0:x,moved:0};tk(0,2800,.12,.014,5)});
+tr.addEventListener('pointermove',function(e){if(!drag||done)return;var d=e.clientX-drag.x0;if(!drag.moved&&Math.abs(d)>6&&Math.abs(d)>Math.abs(e.clientY-drag.y0)){drag.moved=1;try{tr.setPointerCapture(e.pointerId)}catch(_){}}if(drag.moved)set(drag.v0+d)});
+function up(){if(!drag)return;var m=drag.moved;drag=null;if(done)return;if(!m||x>max*.7)auto();else back()}
+tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',function(){if(drag){drag=null;if(!done)back()}});
+tr.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();auto()}});
+addEventListener('resize',function(){if(!done){meas();set(x,1)}});
+mg.style.transform='scale('+S+')';meas();set(0,1);
+})();
+</script>
+</body></html>
