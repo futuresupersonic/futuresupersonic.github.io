@@ -725,8 +725,9 @@ a.pill.conf.title-bar > span { pointer-events: none; }
 .conf-kv.open { max-height: 340px; opacity: 1; margin: var(--gap) 0 calc(var(--gap) * 1.5); }
 .conf-kv .ph-frame { max-width: 420px; }
 /* frosted confidential preview: same blur / veil / grain as the featured pills, colour and mood only */
-.conf-kv .ckv { position:relative; display:block; width:200px; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:#eee;
+.conf-kv .ckv { position:relative; display:inline-block; height:150px; border-radius:10px; overflow:hidden; background:#eee; vertical-align:top;
   box-shadow:0 1px 2px rgba(43,23,3,.05),0 14px 26px -18px rgba(43,23,3,.35); }
+.conf-kv .ckv img { display:block; height:150px; width:auto; }
 .conf-kv .ckv-frost { position:absolute; inset:-30px; background-size:cover; background-position:center; transform:scale(1.25); filter:blur(14px) saturate(.75); opacity:.9; }
 .conf-kv .ckv-veil { position:absolute; inset:0; background:linear-gradient(180deg,rgba(246,244,240,.62),rgba(246,244,240,.30) 70%,rgba(246,244,240,.45)); }
 .conf-kv .ckv-grain { position:absolute; inset:0; opacity:.3; mix-blend-mode:overlay;
@@ -1930,7 +1931,7 @@ a.pill.conf.title-bar > span { pointer-events: none; }
     var ordered = confHome
       .map(function (h, i) { return { r: h.row, k: statusRank(h.row), i: i }; })
       .sort(function (a, b) { return a.k - b.k || a.i - b.i; });
-    ordered.forEach(function (o) { confGroups[0].appendChild(o.r); });
+    ordered.forEach(function (o) { confGroups[0].appendChild(o.r); if (o.r._kv) confGroups[0].appendChild(o.r._kv); });
     /* the groups the rows came from are now empty: take them out of the flow
        so they don't leave a tall blank gap before the next entry */
     confGroups.forEach(function (g) { if (!g.querySelector('.conf-row')) g.classList.add('is-empty'); });
@@ -1962,6 +1963,7 @@ a.pill.conf.title-bar > span { pointer-events: none; }
       } else {
         h.group.appendChild(h.row);
       }
+      if (h.row._kv) h.row.parentNode.insertBefore(h.row._kv, h.row.nextSibling); /* keep each preview under its own row */
     });
     confSorted = false;
   }
@@ -2112,16 +2114,19 @@ a.pill.conf.title-bar > span { pointer-events: none; }
   function revealKV() {
     feed.querySelectorAll('.conf-row.viewable').forEach(function (row) {
       var nx = row.nextElementSibling;
-      if (nx && nx.classList.contains('conf-kv')) { nx.classList.add('open'); return; }
+      if (row._kv) { row._kv.classList.add('open'); return; }
       var link = row.querySelector('a.pill.conf');
       var href = link ? link.getAttribute('href') : '';
-      var FROST = { 'puma-hstreet.html': 'puma', 'bandai-gundam.html': 'bandai', 'meiji-digital-experience.html': 'meiji',
-                    'qr-de-kessai.html': 'qr', 'joy-pro.html': 'joy' };
+      /* unlocked: show the same key visuals as the focused case studies */
+      var KV = { 'puma-hstreet.html': 'images/landing/shoe.gif', 'bandai-gundam.html': 'images/bandai-gundam/figure-strike-hero.jpg',
+                 'meiji-digital-experience.html': 'images/landing/meiji-hands.jpg', 'qr-de-kessai.html': 'images/landing/qr-front.jpg',
+                 'joy-pro.html': 'images/joy-pro/hero.jpg' };
+      if (!KV[href]) return;
       var kv = document.createElement('div');
       kv.className = 'conf-kv';
-      kv.innerHTML = '<a class="ckv" href="' + href + '" aria-label="open case study">' +
-        '<span class="ckv-frost" style="background-image:url(images/landing/m/' + (FROST[href] || 'qr') + '-frost.jpg)"></span>' +
-        '<span class="ckv-veil"></span><span class="ckv-grain"></span><span class="ckv-go">open →</span></a>';
+      kv.innerHTML = '<a class="ckv" href="' + href + '" aria-label="open case study"><img src="' + KV[href] + '" alt="" loading="lazy">' +
+        '<span class="ckv-go">open →</span></a>';
+      row._kv = kv;
       row.parentNode.insertBefore(kv, row.nextSibling);
       requestAnimationFrame(function () { kv.classList.add('open'); });
     });
