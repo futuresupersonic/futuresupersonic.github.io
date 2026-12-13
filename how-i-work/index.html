@@ -1261,7 +1261,7 @@ var SND=(function(){
   on=true;try{if(localStorage.getItem('fssSound')==='0')on=false}catch(e){}
   function ctx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=0;OUT.connect(AC.destination);
     REV=AC.createConvolver();var len=AC.sampleRate*3.5,ir=AC.createBuffer(2,len,AC.sampleRate);for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}REV.buffer=ir;var rg=AC.createGain();rg.gain.value=.9;REV.connect(rg);rg.connect(OUT)}
-    if(AC.state==='suspended')AC.resume();return AC}
+    if(AC.state==='suspended'){var pr=AC.resume();if(pr&&pr.catch)pr.catch(function(){})}return AC}
   function noise(a,sec){var b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate),d=b.getChannelData(0),l=0;for(var i=0;i<d.length;i++){var w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.5}return b}
   function white(a,sec){var b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
   function mk(build){var a=ctx(),bus=a.createGain();bus.gain.value=0;bus.connect(OUT);var send=a.createGain();send.gain.value=.35;bus.connect(send);send.connect(REV);var st={a:a,bus:bus,nodes:[],timers:[],alive:true};build(st);return st}
@@ -1294,7 +1294,7 @@ var SND=(function(){
   document.addEventListener('visibilitychange',function(){if(!AC)return;if(document.hidden)AC.suspend();else if(on)AC.resume()});
   return {isOn:function(){return on},
     toggle:function(v){on=v===undefined?!on:v;try{localStorage.setItem('fssSound',on?'1':'0')}catch(e){}if(on)ctx();apply();return on},
-    set:function(levels){want=levels||{};apply()},
+    set:function(levels){want=levels||{};apply()},state:function(){return AC?AC.state:'none'},
     call:call}})();
 
 (function(){var b=document.getElementById('sndT');if(!b)return;
@@ -1304,11 +1304,14 @@ var SND=(function(){
      Until then: the sound button pulses and a hint says how to start it; the first touch starts it. */
   var JA=document.documentElement.lang==='ja',ah=document.createElement('div');ah.className='sndhint';document.body.appendChild(ah);
   var armed=SND.isOn(),skip=false,EV=['pointerdown','touchend','click','keydown'];
-  function first(e){if(!armed)return;armed=false;b.classList.remove('wait');EV.forEach(function(n){removeEventListener(n,first,true)});
+  function running(){try{return SND.state()==='running'}catch(x){return false}}
+  function first(e){if(!armed)return;armed=false;b.classList.remove('wait');var tries=0;(function chk(){if(running()||tries++>20){EV.forEach(function(n){removeEventListener(n,first,true)});return}setTimeout(chk,150)})();
     if(e&&e.target&&b.contains(e.target))skip=true;SND.toggle(true);ui();levels();
     ah.textContent=JA?'音と一緒に体験 ・ タップでミュート':'Experience with sound · tap to mute';ah.classList.add('on');setTimeout(function(){ah.classList.remove('on')},3500)}
+  EV.forEach(function(n){addEventListener(n,function(){if(SND.isOn()&&!running()){SND.toggle(true)}},true)});
   if(armed){b.classList.add('wait');EV.forEach(function(n){addEventListener(n,first,true)});
     ah.textContent=JA?'どこかをタップすると、音が流れます':'Tap anywhere to start the sound';setTimeout(function(){if(armed)ah.classList.add('on')},1200)}
+  else{ah.textContent=JA?'音はオフです ・ ♪をタップでオン':'Sound is off · tap ♪ to turn it on';setTimeout(function(){if(!SND.isOn())ah.classList.add('on')},1200);setTimeout(function(){ah.classList.remove('on')},7000)}
   var oc=b.onclick;b.onclick=function(ev){if(skip){skip=false;return}ah.classList.remove('on');oc.call(b,ev)};
   var MAP={explore:{breeze:.2},range:{breeze:.16},phases:{breeze:.14},meadow:{bloom:.5},futures:{orbit:.42},plain:{bloom:.05,orbit:.03},talk:{bloom:.05,orbit:.03}};
   var last='';function levels(){var k=curSec||'explore';var mf=document.getElementById('meadow');if(mf){var r=mf.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)k='meadow'}
