@@ -728,6 +728,9 @@ a.pill.conf.title-bar > span { pointer-events: none; }
 .conf-kv .ckv { position:relative; display:inline-block; height:150px; border-radius:10px; overflow:hidden; background:#eee; vertical-align:top;
   box-shadow:0 1px 2px rgba(43,23,3,.05),0 14px 26px -18px rgba(43,23,3,.35); }
 .conf-kv .ckv img { display:block; height:150px; width:auto; }
+/* same as the focused cards' .lp-img.tile: warm ground, image multiplied into it */
+.conf-kv .ckv.tile { background:#e6e3de; }
+.conf-kv .ckv.tile img { mix-blend-mode:multiply; }
 .conf-kv .ckv-frost { position:absolute; inset:-30px; background-size:cover; background-position:center; transform:scale(1.25); filter:blur(14px) saturate(.75); opacity:.9; }
 .conf-kv .ckv-veil { position:absolute; inset:0; background:linear-gradient(180deg,rgba(246,244,240,.62),rgba(246,244,240,.30) 70%,rgba(246,244,240,.45)); }
 .conf-kv .ckv-grain { position:absolute; inset:0; opacity:.3; mix-blend-mode:overlay;
@@ -2124,7 +2127,8 @@ a.pill.conf.title-bar > span { pointer-events: none; }
       if (!KV[href]) return;
       var kv = document.createElement('div');
       kv.className = 'conf-kv';
-      kv.innerHTML = '<a class="ckv" href="' + href + '" aria-label="open case study"><img src="' + KV[href] + '" alt="" loading="lazy">' +
+      var TILE = { 'puma-hstreet.html': 1, 'qr-de-kessai.html': 1 };
+      kv.innerHTML = '<a class="ckv' + (TILE[href] ? ' tile' : '') + '" href="' + href + '" aria-label="open case study"><img src="' + KV[href] + '" alt="" loading="lazy">' +
         '<span class="ckv-go">open →</span></a>';
       row._kv = kv;
       row.parentNode.insertBefore(kv, row.nextSibling);
