@@ -1448,9 +1448,9 @@ function build(){
     else{h=k==='allium'?.78+rnd()*.2:k==='echinacea'?.6+rnd()*.15:k==='pod'?.45+rnd()*.12:.5+rnd()*.18;g.add(new THREE.Mesh(stem(h),stemM));var hd=new THREE.Mesh(HG[k][i%HG[k].length],k==='pod'?podM:headM);hd.position.set(Math.sin(h*2.1)*.02*h,h,0);if(k==='poppy'){hd.rotation.z=(rnd()-.5)*.6;hd.rotation.x=.25+(rnd()-.5)*.4}if(k==='echinacea')hd.rotation.x=.2;g.add(hd)}
     g.rotation.y=rnd()*6.28;g.scale.setScalar(.001);g.visible=false;g.userData={d:Math.abs(i-order.length/2)*.07+rnd()*.15,ph:rnd()*6.28,k:0};S.add(g);G.push(g)}
   size();addEventListener('resize',size)}
-function size(){var w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;W=w;H=h;R.setSize(w,h,false);var asp=w/h,vh=1.15,vw=Math.min(3.4,vh*asp);C.aspect=asp;var th=Math.tan(13*Math.PI/180),dist=Math.max(.9/th,(vw/2+.1)/(th*asp))*1.02,el=.42;C.position.set(0,.55+Math.sin(el)*dist,Math.cos(el)*dist);C.lookAt(0,.55,0);C.updateProjectionMatrix();
+function size(){var w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;W=w;H=h;R.setSize(w,h,false);var asp=w/h,vh=1.15,vw=Math.min(3.4,vh*asp);C.aspect=asp;var th=Math.tan(13*Math.PI/180),dist=Math.max(.98/th,(vw/2+.1)/(th*asp))*1.02,el=.42;C.position.set(0,.47+Math.sin(el)*dist,Math.cos(el)*dist);C.lookAt(0,.47,0);C.updateProjectionMatrix();
   /* spread the flowers along the gap, a little denser in the middle */
-  KA=Math.min(vw/2-.1,1.25);KB=Math.min(.75,KA*.62);KM.geometry.dispose();KM.geometry=knoll(KA,KB);seed=91;var M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E3=new THREE.Euler(),P3=new THREE.Vector3(),S3=new THREE.Vector3();for(var q=0;q<TN;q++){var a=rnd()*6.283,r=Math.sqrt(rnd())*.97,x=Math.cos(a)*r*KA,z=Math.sin(a)*r*KB,e=1-r*r,sc=(.55+rnd()*.6)*(.55+.45*e);P3.set(x,kh(x,z)-.005,z);E3.set((rnd()-.5)*.25,rnd()*6.28,(rnd()-.5)*.25);Q.setFromEuler(E3);S3.set(sc,sc*(.8+rnd()*.5),sc);M4.compose(P3,Q,S3);TM.setMatrixAt(q,M4)}TM.instanceMatrix.needsUpdate=true;placeScan();var n=G.length;for(var i=0;i<n;i++){var t=(i+.5)/n-.5,x=t*KA*1.45+Math.sin(i*12.9)*.05,zr=Math.sqrt(Math.max(0,1-(x/KA)*(x/KA)))*KB*.6,z=(Math.sin(i*7.31)*.5+Math.sin(i*2.7)*.5)*zr;G[i].position.set(x,kh(x,z)-.01,z)}if(started&&bloomT>=0)R.render(S,C)}
+  KA=Math.min((vw/2-.1)/1.2,1.15);KB=Math.min(.75,KA*.62);KM.geometry.dispose();KM.geometry=knoll(KA,KB);seed=91;var M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E3=new THREE.Euler(),P3=new THREE.Vector3(),S3=new THREE.Vector3();for(var q=0;q<TN;q++){var a=rnd()*6.283,r=Math.sqrt(rnd())*.9,x=Math.cos(a)*r*rad(a)*KA,z=Math.sin(a)*r*rad(a)*KB,e=1-r*r,sc=(.55+rnd()*.6)*(.55+.45*e);P3.set(x,kh(x,z)-.005,z);E3.set((rnd()-.5)*.25,rnd()*6.28,(rnd()-.5)*.25);Q.setFromEuler(E3);S3.set(sc,sc*(.8+rnd()*.5),sc);M4.compose(P3,Q,S3);TM.setMatrixAt(q,M4)}TM.instanceMatrix.needsUpdate=true;placeScan();placeRocks();var n=G.length;for(var i=0;i<n;i++){var t=(i+.5)/n-.5,x=t*KA*1.45+Math.sin(i*12.9)*.05,zr=Math.sqrt(Math.max(0,1-(x/KA)*(x/KA)))*KB*.6,z=(Math.sin(i*7.31)*.5+Math.sin(i*2.7)*.5)*zr;G[i].position.set(x,kh(x,z)-.01,z)}if(started&&bloomT>=0)R.render(S,C)}
 var UT={value:0},SCAN=[],LOCP=/localhost|127\.0\.0\.1/.test(location.host),
  PLURL=LOCP?'meadow/scan_plants.glb':'meadow/scan_plants.glb',GAURL=LOCP?'meadow/alpha_grass_medium_01.webp':'meadow/alpha_grass_medium_01.webp';
 /* the meadow's own scanned grass (Poly Haven, CC0), same wind as the meadow */
@@ -1462,15 +1462,29 @@ function loadScan(){if(!THREE.GLTFLoader)return;try{new THREE.GLTFLoader().load(
     var h=Math.max(.01,g.boundingBox.max.y),N=Math.round((mob?50:90)*(p[1]?1:.8)),im=new THREE.InstancedMesh(g,scanMat({mat:m.material},h),N);im.userData={tall:p[1],N:N,h:h};KM.add(im);SCAN.push(im)});
   placeScan();if(R&&bloomT>=0)R.render(S,C)})}catch(e){}}
 function placeScan(){if(!SCAN.length)return;var M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E3=new THREE.Euler(),P3=new THREE.Vector3(),S3=new THREE.Vector3(),CO=new THREE.Color();seed=57;
-  SCAN.forEach(function(im){var D=im.userData,k=0;for(var q=0;q<D.N;q++){var a=rnd()*6.283,r=Math.sqrt(rnd())*.96,x=Math.cos(a)*r*KA,z=Math.sin(a)*r*KB,e=1-r*r;if(D.tall&&rnd()>.35+.65*e)continue;
+  SCAN.forEach(function(im){var D=im.userData,k=0;for(var q=0;q<D.N;q++){var a=rnd()*6.283,r=Math.sqrt(rnd())*.88,x=Math.cos(a)*r*rad(a)*KA,z=Math.sin(a)*r*rad(a)*KB,e=1-r*r;if(D.tall&&rnd()>.35+.65*e)continue;
     var sc=(D.tall?1.5+rnd()*.6:1.7+rnd()*.6)*(.6+.4*e);P3.set(x,kh(x,z)-.01,z);E3.set((rnd()-.5)*.25,rnd()*6.283,(rnd()-.5)*.25);Q.setFromEuler(E3);S3.set(sc,sc*(D.tall?.9+rnd()*.4:1),sc);M4.compose(P3,Q,S3);im.setMatrixAt(k,M4);
     var v=(1.12+rnd()*.22);CO.setRGB(v*(1+rnd()*.08),v*1.03,v*(.84+rnd()*.06));im.setColorAt(k,CO);k++}
   im.count=k;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true})}
 var TM,TN=(innerWidth<721?160:260),KM,KA=1.25,KB=.7,KH=.34;
-function kh(x,z){var r=(x/KA)*(x/KA)+(z/KB)*(z/KB);if(r>=1)return 0;var b=Math.pow(1-r,.7);return KH*b*(1+.12*Math.sin(x*5.1+z*3)+.06*Math.sin(x*11.3-z*7))}
-function knoll(a,b){var nu=64,nv=18,P=[],Cc=[],I=[],c=new THREE.Color();for(var j=0;j<=nv;j++)for(var i=0;i<=nu;i++){var u=i/nu*2-1,v=j/nv*2-1,x=u*Math.sqrt(1-v*v/2)*a,z=v*Math.sqrt(1-u*u/2)*b,y=kh(x,z);P.push(x,y,z);var t=y/KH,n=Math.sin(x*23.1+z*17.7)*.5+.5;var sd=Math.max(0,Math.min(1,.55+z/b*.45));c.setRGB((.13+t*.1+n*.03)*(.7+.3*sd),(.24+t*.13+n*.04)*(.7+.3*sd),(.07+t*.04)*(.7+.3*sd));Cc.push(c.r,c.g,c.b)}
-  for(var j=0;j<nv;j++)for(var i=0;i<nu;i++){var k=j*(nu+1)+i;I.push(k,k+nu+1,k+1,k+1,k+nu+1,k+nu+2)}
+function rad(th){return 1+.1*Math.sin(3*th+1.3)+.06*Math.sin(7*th+.4)+.035*Math.sin(13*th+2.1)+.02*Math.sin(23*th)}
+function rad2(th){return 1.07+.08*Math.sin(5*th+.7)+.06*Math.sin(9*th+2.6)+.05*Math.sin(17*th+1.1)+.03*Math.sin(29*th+.3)}
+function kh(x,z){var th=Math.atan2(z/KB,x/KA),r=Math.hypot(x/KA,z/KB)/rad(th);if(r>=1)return 0;r*=r;var b=Math.pow(1-r,.7);return KH*b*(1+.12*Math.sin(x*5.1+z*3)+.06*Math.sin(x*11.3-z*7))}
+/* polar knoll: grassy dome inside rad(), a rough ring of bare dirt out to rad2() */
+function knoll(a,b){var NR=26,NT=96,P=[],Cc=[],I=[],c=new THREE.Color();
+  for(var j=0;j<=NR;j++)for(var i=0;i<NT;i++){var th=i/NT*6.2832,f=j/NR,R0=rad(th),R2=rad2(th),rr=f<.8?f/.8*R0:R0+(f-.8)/.2*(R2-R0),x=Math.cos(th)*rr*a,z=Math.sin(th)*rr*b,y=kh(x,z);
+    var n=Math.sin(x*23.1+z*17.7)*.5+.5,n2=Math.sin(x*9.7-z*13.3+1.7)*.5+.5,t=y/KH,sd=Math.max(0,Math.min(1,.55+Math.sin(th)*.45)),dirt=Math.max(0,Math.min(1,(rr/R0-.86+n2*.3-.12*Math.sin(th*4+1))/.18));
+    if(f>.8)y=-.004-(f-.8)*.02+n*.006;
+    var gr=(.13+t*.1+n*.03),gg=(.24+t*.13+n*.04),gb=(.07+t*.04),dr=.12+n*.05,dg=.085+n*.035,db=.055+n*.02;
+    c.setRGB((gr+(dr-gr)*dirt)*(.7+.3*sd),(gg+(dg-gg)*dirt)*(.7+.3*sd),(gb+(db-gb)*dirt)*(.7+.3*sd));P.push(x,y,z);Cc.push(c.r,c.g,c.b)}
+  for(var j=0;j<NR;j++)for(var i=0;i<NT;i++){var k=j*NT+i,k2=j*NT+(i+1)%NT;I.push(k,k+NT,k2,k2,k+NT,k2+NT)}
+  /* centre fan fix: ring 0 collapses to a point, fine */
   var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));g.setIndex(I);g.computeVertexNormals();return g}
+function rockGeo(){var g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position,ph=rnd()*9;for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),d=1+.22*Math.sin(x*3.1+ph)*Math.cos(z*2.7+ph)+.12*Math.sin(y*5.3+ph*2);p.setXYZ(i,x*d*1.15,y*d*.62,z*d)}g=g.toNonIndexed();g.computeVertexNormals();
+  var v=.17+rnd()*.07;return col(g,function(c,x,y){var t=Math.max(0,Math.min(1,y*.9+.5));c.setRGB(v*(.78+t*.3),v*(.76+t*.28),v*(.7+t*.24))})}
+var ROCKS=[];
+function placeRocks(){if(!ROCKS.length){var m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,flatShading:true});for(var i=0;i<11;i++){var r=new THREE.Mesh(rockGeo(),m);KM.add(r);ROCKS.push(r)}}
+  seed=313;ROCKS.forEach(function(r,i){var th=i/ROCKS.length*6.283+(rnd()-.5)*.5,R0=rad(th),f=R0*(.9+rnd()*.22),x=Math.cos(th)*f*KA,z=Math.sin(th)*f*KB,s=(.035+rnd()*.07)*(i%4===0?1.6:1);r.scale.setScalar(s);r.position.set(x,kh(x,z)-s*.25,z);r.rotation.set(rnd()*.5,rnd()*6.28,rnd()*.5)})}
 function ease(t){t=Math.max(0,Math.min(1,t));var c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
 function tick(){if(!vis||bloomT<0){rafOn=false;return}var now=performance.now()/1000,tt=now-bloomT;
   UT.value=now;KM.visible=true;var kk=Math.max(.001,1-Math.pow(1-Math.min(1,tt/.55),3));KM.scale.set(.6+.4*kk,kk,.6+.4*kk);
