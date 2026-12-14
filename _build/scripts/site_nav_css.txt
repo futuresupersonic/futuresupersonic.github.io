@@ -1,0 +1,22 @@
+
+/* ===== site nav (same as the rest of futuresupersonic.github.io) ===== */
+:root{--sn:66px}
+.snav{position:fixed;left:0;right:0;top:0;z-index:60;background:var(--bg);padding:42px 0 0;height:66px;box-sizing:border-box}
+.snav .snc{max-width:1332px;margin:0 auto;padding:0 30px;display:flex;gap:11px}
+.snav a{display:inline-flex;align-items:center;height:25px;padding:0 10px;border-radius:45px;background:#eeeeee;color:var(--ink);font-size:12px;letter-spacing:-.05px;white-space:nowrap;text-decoration:none;overflow:hidden;transition:background .12s}
+.snav a:hover,.snav a.on{background:var(--lime)}
+.snav .h{width:49.55%}.snav .g,.snav .w{width:24.4%}
+.snav .nl-s{display:none}
+.top{top:var(--sn);background:var(--bg);padding-top:8px;padding-bottom:8px}
+.xhead,.mhead{top:calc(70px + var(--sn))}
+.msec{padding-top:calc(130px + var(--sn))}.futsec{padding-top:calc(110px + var(--sn))}
+@media (max-width:720px){
+  :root{--sn:74px}
+  .snav{padding:42px 0 0;height:74px}
+  .snav .snc{padding:0 12px;gap:8px}
+  .snav .h{width:auto;flex:1 1 0;min-width:0}.snav .g,.snav .w{width:auto;flex:0 0 auto}
+  .snav .nl-f{display:none}.snav .nl-s{display:inline}
+  .xhead,.mhead{top:calc(52px + var(--sn))}
+  .msec{padding-top:calc(80px + var(--sn))}.futsec{padding-top:calc(60px + var(--sn))}
+}
+html.mexp .snav{display:none}
