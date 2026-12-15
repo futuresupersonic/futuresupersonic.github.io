@@ -803,7 +803,7 @@ new THREE.GLTFLoader().load(MODEL,function(g){
   ground.position.y=rockBot-.18;
   rock.traverse(function(o){if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(prep)});
   mixer=new THREE.AnimationMixer(rock);
-  g.animations.forEach(function(c){var m=c.name.match(/^(F\d)_/),gid=m?m[1]:'main';var a=mixer.clipAction(c);a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.play();a.paused=true;a.time=0;
+  g.animations.forEach(function(c){var m=c.name.match(/^(F\d)_/),gid=/^(Flower_Head|Flower_Centre_Red|Flower_Sepal_|W_Flower_Petals)/.test(c.name)?'bloom':(m?m[1]:'main');var a=mixer.clipAction(c);a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.play();a.paused=true;a.time=0;
     (groups[gid]=groups[gid]||{acts:[],t:0,target:0,dur:.1}).acts.push(a);groups[gid].dur=Math.max(groups[gid].dur,c.duration)});
   applyGroups();
   var rb=new THREE.Box3().setFromObject(rk),mc=rock.getObjectByName('W_MossCap'),mb=new THREE.Box3().setFromObject(mc),mcc=new THREE.Vector3();mb.getCenter(mcc);
@@ -815,7 +815,7 @@ new THREE.GLTFLoader().load(MODEL,function(g){
   var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(pos,3));
   var c2=document.createElement('canvas');c2.width=c2.height=64;var x2=c2.getContext('2d'),rg=x2.createRadialGradient(32,32,0,32,32,30);rg.addColorStop(0,'#fff');rg.addColorStop(.55,'rgba(255,255,255,.9)');rg.addColorStop(1,'rgba(255,255,255,0)');x2.fillStyle=rg;x2.fillRect(0,0,64,64);
   seedsPts=new THREE.Points(gg,new THREE.PointsMaterial({color:0x5a3a1c,size:.045,map:new THREE.CanvasTexture(c2),transparent:true,opacity:0,depthWrite:false}));seedsPts.userData.dir=dir;seedsPts.userData.t=-1;S.add(seedsPts);
-  buildRings();try{groups.main&&(groups.main.t=1);applyGroups();rootStems();rootGrass()}catch(e){console.warn(e)}if(groups.main)groups.main.t=0;applyGroups();ready=true;resize();setTimeout(function(){groups.main.target=1},500);
+  buildRings();try{groups.main&&(groups.main.t=1);applyGroups();rootStems();rootGrass()}catch(e){console.warn(e)}if(groups.main)groups.main.t=0;applyGroups();ready=true;resize();setTimeout(function(){groups.main.target=1;if(groups.bloom)groups.bloom.target=.33},500);
 });
 function applyGroups(){for(var k in groups){var gp=groups[k],s=gp.t;s=s*s*(3-2*s);gp.acts.forEach(function(a){a.time=Math.min(a.getClip().duration,s*gp.dur*.999)})}mixer.update(0)}
 var tmpV=new THREE.Vector3(),tmpW=new THREE.Vector3();
@@ -910,8 +910,8 @@ function plant(id,fromEl){if(!ready)return;aimAt(id);var p=PARTS.find(function(x
   setTimeout(function(){f.remove();select(id,'seed')},820)}
 function screenOf(id){anchorPos(id,tmpV);var p=tmpV.clone().project(C),r=cv.getBoundingClientRect();return{x:r.left+(p.x+1)/2*r.width,y:r.top+(1-p.y)/2*r.height}}
 function select(id,src){started=true;selA=id;seenA[id]=true;var p=PARTS.find(function(x){return x.id===id});
-  if(id==='flower')groups.main.target=1;
-  if(id==='seeds'){groups.main.target=1;seedsPts.userData.t=0}
+  if(id==='flower'){groups.main.target=1;if(groups.bloom)groups.bloom.target=1}
+  if(id==='seeds'){groups.main.target=1;if(groups.bloom)groups.bloom.target=1;seedsPts.userData.t=0}
   if(p.fut&&groups[id])groups[id].target=1;
   if(src==='rock'||src==='tab')aimAt(id);
   if(src==='rock'){zoomT=p.fut?.74:1;focusId=p.fut?id:null}
