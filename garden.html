@@ -2287,6 +2287,50 @@ a.cvp-proj:hover { background: #f0ecec; }
   const frame      = document.getElementById('frame');
   const cardstack  = document.getElementById('cardstack');
   const stackClose = document.getElementById('stackClose');
+
+  /* Touch scrolling for the card panel. The panel lets taps pass through its empty
+     areas (pointer-events: none) so the garden behind stays usable, but iPhone Safari
+     then refuses to scroll it. On touch screens the panel is moved by the finger here,
+     with a short glide on release. Controls with their own touch handling are left alone. */
+  (function () {
+    if (!cardstack || !('ontouchstart' in window)) return;
+    const SKIP = '.ipod-wheel, .ipod-wheel-btn, #gameCanvas, input, textarea, select, [data-noscroll]';
+    let y0 = 0, x0 = 0, ly = 0, lt = 0, v = 0, mode = null, glide = 0;
+    function stop() { if (glide) { cancelAnimationFrame(glide); glide = 0; } }
+    cardstack.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1 || e.target.closest(SKIP)) { mode = 'off'; return; }
+      stop();
+      y0 = ly = e.touches[0].clientY; x0 = e.touches[0].clientX; lt = performance.now(); v = 0; mode = null;
+    }, { passive: true });
+    cardstack.addEventListener('touchmove', e => {
+      if (mode === 'off' || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (mode === null) {
+        const dx = Math.abs(t.clientX - x0), dy = Math.abs(t.clientY - y0);
+        if (dx < 6 && dy < 6) return;
+        mode = dy > dx ? 'y' : 'off';
+        if (mode === 'off') return;
+      }
+      e.preventDefault();
+      const now = performance.now(), d = t.clientY - ly;
+      cardstack.scrollTop -= d;
+      const dt = Math.max(1, now - lt);
+      v = 0.8 * (-d / dt) + 0.2 * v;
+      ly = t.clientY; lt = now;
+    }, { passive: false });
+    cardstack.addEventListener('touchend', () => {
+      if (mode !== 'y') { mode = null; return; }
+      mode = null;
+      if (performance.now() - lt > 80) v = 0;
+      let last = performance.now();
+      (function step(now) {
+        const dt = now - last; last = now;
+        cardstack.scrollTop += v * dt;
+        v *= Math.pow(0.94, dt / 16);
+        if (Math.abs(v) > 0.02) glide = requestAnimationFrame(step); else glide = 0;
+      })(performance.now() + 16);
+    }, { passive: true });
+  })();
   const overlay    = document.getElementById('overlay');
   const overlayClose = document.getElementById('overlayClose');
   const overlayTitle = document.getElementById('overlayTitle');
@@ -2502,8 +2546,8 @@ a.cvp-proj:hover { background: #f0ecec; }
   let downX = 0, downY = 0, didMove = false;
 
   stage.addEventListener('mousedown', e => {
-    // Don't start a drag if user clicked a pill, or universe is dormant/closing
-    if (e.target.closest('.pill')) return;
+    // Don't start a drag if user clicked a pill or a side-panel card, or universe is dormant/closing
+    if (e.target.closest('.pill') || e.target.closest('#cardstack')) return;
     if (!universeOpen || closingUniverse) return;
     dragging = true;
     didMove = false;
@@ -2545,7 +2589,7 @@ a.cvp-proj:hover { background: #f0ecec; }
 
   // Touch support
   stage.addEventListener('touchstart', e => {
-    if (e.target.closest('.pill')) return;
+    if (e.target.closest('.pill') || e.target.closest('#cardstack')) return;
     if (e.touches.length !== 1) return;
     if (!universeOpen || closingUniverse) return;
     dragging = true;
@@ -2576,6 +2620,8 @@ a.cvp-proj:hover { background: #f0ecec; }
 
   // --- Scroll to zoom (no Cmd required since this is a 3D scene, not a 2D canvas) ---
   stage.addEventListener('wheel', e => {
+    // Over the side panel, let the panel scroll; everywhere else the wheel zooms the garden
+    if (e.target.closest('#cardstack')) return;
     e.preventDefault();
     if (!universeOpen || closingUniverse) return;
     // Normalize wheel delta — trackpads send small values, mice send ~100
@@ -5094,7 +5140,8 @@ a.cvp-proj:hover { background: #f0ecec; }
 window.BloomAmbient=(function(){
   var AC=null,OUT=null,BUS=null,REV=null,built=false,vol=0,mute=false,paused=true,timers=[];
   var K=1.3; /* loudness to match the meadow scene at the garden's 0.38 target */
-  function ctx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=0;OUT.connect(AC.destination);
+  function ctx(){if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} /* play like media on iPhone, even on silent */
+    AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=0;OUT.connect(AC.destination);
     REV=AC.createConvolver();var len=AC.sampleRate*3.5,ir=AC.createBuffer(2,len,AC.sampleRate);for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}REV.buffer=ir;var rg=AC.createGain();rg.gain.value=.9;REV.connect(rg);rg.connect(OUT);
     BUS=AC.createGain();BUS.gain.value=.5;BUS.connect(OUT);var send=AC.createGain();send.gain.value=.35;BUS.connect(send);send.connect(REV)}return AC}
   function noise(a,sec){var b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate),d=b.getChannelData(0),l=0;for(var i=0;i<d.length;i++){var w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.5}return b}
@@ -5207,13 +5254,13 @@ window.BloomAmbient=(function(){
   /* Fallback: first interaction (mobile / strict browsers) */
   function onFirstTouch(e) {
     document.removeEventListener('click',      onFirstTouch, true);
-    document.removeEventListener('touchstart', onFirstTouch, true);
+    document.removeEventListener('touchend',   onFirstTouch, true);
     document.removeEventListener('keydown',    onFirstTouch, true);
     if (soundToggle.contains(e.target)) return;
     startAmbient();
   }
   document.addEventListener('click',      onFirstTouch, true);
-  document.addEventListener('touchstart', onFirstTouch, true);
+  document.addEventListener('touchend',   onFirstTouch, true);
   document.addEventListener('keydown',    onFirstTouch, true);
 
   /* ── SOUND toggle ────────────────────────────────────────── */
