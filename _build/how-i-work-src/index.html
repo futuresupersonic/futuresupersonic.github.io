@@ -524,7 +524,7 @@ html.mexp .mframe{position:fixed;inset:0;height:100svh;margin:0;z-index:9000;bac
 @media (max-width:720px){.lens{max-width:none}.lhi{text-align:center;padding:0}}
 .cta .head h1{max-width:640px;text-wrap:balance}.ctab{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.cbtn{display:inline-flex;align-items:center;height:34px;padding:0 18px;border-radius:var(--radius);background:var(--pill);color:var(--ink);font-size:13px;text-decoration:none;transition:background .15s}.cbtn:hover{background:#e4e4e4}.cbtn.main{background:var(--lime)}.cbtn.main:hover{background:#a6ea00}.cbtn[hidden]{display:none}.csoc{display:flex;gap:10px;margin-top:26px;font-size:11.5px;color:var(--soft)}.csoc a{color:var(--soft);text-decoration:underline;text-underline-offset:2px}.csoc a:hover{color:var(--ink)}@media (max-width:720px){.ctab{display:grid}.cbtn{justify-content:center;height:40px}.csoc{justify-content:center}}
 .sndt.wait{animation:sndp 1.6s ease-in-out infinite}@keyframes sndp{0%,100%{box-shadow:0 0 0 0 rgba(183,255,0,.0)}50%{box-shadow:0 0 0 6px rgba(183,255,0,.55)}}
-</style></head><body>
+</style><style id="introTurn">#narrX .nt{white-space:pre-line}.legend,.panel,.flip,.dock{transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1),top .4s}.panel{transition-delay:.15s}.dock{transition-delay:.1s}.flip{transition-delay:.3s}#leadG,.hs.sel{transition:opacity .8s ease .5s}html.iw #leadG,html.iw .hs.sel{opacity:0!important;transition:none}html.iw .legend{opacity:0;translate:-28px 0;pointer-events:none}html.iw .panel{opacity:0;translate:28px 0;pointer-events:none}html.iw .eswon .esw,html.iw .esw{opacity:0!important;pointer-events:none!important}html.iw .flip,html.iw .dock{opacity:0;translate:0 22px;pointer-events:none}#introRe{display:flex;flex-direction:column;align-items:flex-start;margin:8px 0 2px}#introRe button{height:26px;padding:0 12px;border-radius:45px;background:#eeeeee;color:inherit;font:inherit;font-size:12px;border:0;cursor:pointer}#introRe button:hover,html.iwr #introRe button{background:#b7ff00}#introRe p{display:none;margin:4px 0 14px;white-space:pre-line;line-height:1.5}html.iw #introRe{display:none}html.iwr #introRe{display:flex;flex-direction:column-reverse}html.iwr #introRe p{display:block}html.iwr #narrX{display:none}@media (prefers-reduced-motion:reduce){.legend,.panel,.flip,.dock,#leadG,.hs.sel{transition:none!important}}</style></head><body>
 <div class="top"><span class="secwrap"><button class="pill secbtn" id="secBtn"><span id="secName"></span><i>▾</i></button><div class="secmenu" id="secMenu"></div></span><span class="tright"><button class="sndt" id="sndT" aria-label="sound" aria-pressed="false"><svg viewBox="0 0 16 12" width="16" height="12"><path d="M1 4h3l4-3v10L4 8H1z" fill="currentColor"/><path class="w1" d="M10.5 3.5c1 .8 1 4.2 0 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="w2" d="M12.5 1.8c2 1.6 2 6.8 0 8.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="x" d="M10.5 4l4 4M14.5 4l-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button><span class="lang"><button data-l="en" class="on">EN</button><button data-l="ja">JA</button></span></span></div>
 
 <nav class="sidx" id="sidx"></nav>
@@ -603,7 +603,7 @@ html.mexp .mframe{position:fixed;inset:0;height:100svh;margin:0;z-index:9000;bac
 <script src="three.min.js"></script>
 <script src="gltfloader.js"></script>
 <script src="meshopt.js"></script>
-<button class="readfab" data-goto="plain" data-en="Read as text" data-ja="テキストで読む"></button>
+<button class="readfab hide" data-goto="plain" data-en="Read as text" data-ja="テキストで読む"></button>
 <script>
 (function(){
 var LANG='en';
@@ -649,7 +649,7 @@ var PARTS=[
 var CH={why:{en:'Why is it this way?',ja:'なぜ、こうなっている?'},does:{en:'Does it have to be?',ja:'そうである必要は?'},else:{en:'What else could it become?',ja:'ほかに、何になれる?'}};
 var NX={intro:{en:'Start at the ground',ja:'土台から始める'},moss:{en:'Next: the moss',ja:'次は:苔'},stem:{en:'Next: the stem',ja:'次は:茎'},flower:{en:'Next: the flower',ja:'次は:花'},seeds:{en:'Next: the seeds',ja:'次は:種'},
   BACK:{en:'Turn the rock over ↻',ja:'石を裏返す ↻'},F2:{en:'Next on the back',ja:'裏側の次へ'},F3:{en:'Next on the back',ja:'裏側の次へ'},F4:{en:'Next on the back',ja:'裏側の次へ'},RANGE:{en:'Now look from above ↓',ja:'次は、上から見る ↓'}};
-var INTRO={en:'Most of my work starts with three questions. Why is it this way? Does it have to be? What else could it become? This rock is how I answer them. Turn it, tap it, and follow along.',ja:'私の仕事の多くは、3つの問いから始まる。なぜ、こうなっている? そうである必要は? ほかに、何になれる? この石は、その答え方。回して、触れて、たどってみてください。'};
+var INTRO={en:'Most of my work starts with three questions. Why is it this way? Does it have to be? What else could it become? This rock is how I answer them.\n\nWhy a rock? It\u2019s a symbol for how I try to design the relationship between technology and the sense of humanity and nature together.\n\nTurn it, tap it, or press a neon button and follow along.',ja:'私の仕事の多くは、3つの問いから始まる。なぜ、こうなっている? そうである必要は? ほかに、何になれる? この石は、その答え方。\n\nなぜ、石なのか? テクノロジーと、人間らしさ、そして自然。その関係をひとつにデザインしようとする、私のやり方の象徴だから。\n\n回して、触れて、またはネオンのボタンを押して、たどってみてください。'};
 var RINGS=[
  {id:'graphic',depth:'lead',en:['Brand & graphic','Lead','Brand foundations first: pillars, identity, the why behind the how and the what. It gives business teams a shared story to build marketing on.',['Kissa Shima — lemon cake packaging, Hiroshima ADC Honourable Mention 2018','Grand Mercure Japan — art direction, in an 8-person team']],
   ja:['ブランド・グラフィック','リード','まずブランドの土台から。柱、アイデンティティ、「何を」「どう」の奥にある「なぜ」。ビジネスチームがマーケティングを組み立てられる、共通のストーリーになる。',['喫茶しま — レモンケーキのパッケージ、広島ADC 2018 奨励賞','グランドメルキュール ジャパン — アートディレクション(8名のチーム)']]},
@@ -747,7 +747,7 @@ var sc=key.shadow.camera;sc.left=-2;sc.right=2;sc.top=2;sc.bottom=-2;key.shadow.
 var rim=new THREE.DirectionalLight(0xffffff,.8);rim.position.set(2.4,3,-5);S.add(rim);var bk=new THREE.DirectionalLight(0xfff6ea,.55);bk.position.set(-2,3,-4);S.add(bk);
 var ground=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.ShadowMaterial({opacity:.07}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
 var rockG=new THREE.Group(),curRingY=0,mapAz=0,dragMode='rock',rock=null,mixer=null,groups={},anchorNodes={},anchorStatic={},seedsPts=null,ready=false,rockTop=0,rockBot=0,ringY=0;
-var az=22,el=12,azT=22,elT=12,vAz=0,vEl=0,dragging=false,zoom=1,zoomT=1,focusId=null,focusV=new THREE.Vector3(),goalV=new THREE.Vector3(),tgtS=null;
+var az=200,el=18,azT=112,elT=16,vAz=0,vEl=0,dragging=false,zoom=1,zoomT=1,focusId=null,focusV=new THREE.Vector3(),goalV=new THREE.Vector3(),tgtS=null;
 var selA='ground',seenA={},tm=0,mobile=false,W=1,H=1;
 
 function prep(m){var n=(m.name||'').replace(/\.\d+$/,'');
@@ -773,6 +773,28 @@ function rootStems(){rock.updateMatrixWorld(true);
     for(var i=0;i<pos.count;i++){v.copy(P[i]);var t=Math.min(1,Math.max(0,(v.y-lo.y)/L)),k=1-t;k=k*k*(3-2*k);v.y-=gap*k;v.applyMatrix4(inv);N[i*3]=v.x;N[i*3+1]=v.y;N[i*3+2]=v.z}
     o.geometry=o.geometry.clone();o.geometry.setAttribute('position',new THREE.BufferAttribute(N,3));o.geometry.computeBoundingBox();o.geometry.computeBoundingSphere();o.frustumCulled=false})}
 
+/* grass and sedge wisps that hover: drop each tuft onto the moss below it; tufts with no moss under them are removed */
+function rootGrass(){rock.updateMatrixWorld(true);var sc=new THREE.Vector3();rock.getWorldScale(sc);var u=sc.x,CS=.025*u,R=.025*u;
+  function deq(pos){var A=pos.array;return pos.normalized?(A instanceof Int16Array?32767:A instanceof Int8Array?127:A instanceof Uint16Array?65535:255):1}
+  function grid(re){var G={};rock.traverse(function(o){if(!o.isMesh||!re.test(o.name))return;var pos=o.geometry.attributes.position,d=deq(pos),v=new THREE.Vector3();
+    for(var i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).divideScalar(d).applyMatrix4(o.matrixWorld);var k=Math.floor(v.x/CS)+','+Math.floor(v.z/CS);(G[k]||(G[k]=[])).push(v.x,v.y,v.z)}});return G}
+  var MG=grid(/Moss/);
+  function top(G,x,z,cap){var cx=Math.floor(x/CS),cz=Math.floor(z/CS),best=-1e9;for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){var L=G[(cx+a)+','+(cz+b)];if(!L)continue;
+    for(var i=0;i<L.length;i+=3){if(L[i+1]>cap)continue;var dx=L[i]-x,dz=L[i+2]-z;if(dx*dx+dz*dz<R*R&&L[i+1]>best)best=L[i+1]}}return best}
+  rock.traverse(function(o){if(!o.isMesh||!(/^W_VEG_/.test(o.name)||(o.parent&&/^W_VEG_/.test(o.parent.name)))||o.userData.grassRooted)return;o.userData.grassRooted=1;
+    var g=o.geometry,pos=g.attributes.position,d=deq(pos),n=pos.count,W=new Float32Array(n*3),v=new THREE.Vector3();
+    for(var i=0;i<n;i++){v.fromBufferAttribute(pos,i).divideScalar(d).applyMatrix4(o.matrixWorld);W[i*3]=v.x;W[i*3+1]=v.y;W[i*3+2]=v.z}
+    var P=new Int32Array(n);for(i=0;i<n;i++)P[i]=i;function f(a){while(P[a]!==a){P[a]=P[P[a]];a=P[a]}return a}
+    var I=g.index?g.index.array:null;if(I){for(i=0;i<I.length;i+=3){var a0=f(I[i]),a1=f(I[i+1]),a2=f(I[i+2]);P[a1]=a0;P[f(a2)]=a0}}
+    var C={};for(i=0;i<n;i++){var r=f(i);(C[r]||(C[r]=[])).push(i)}
+    Object.keys(C).forEach(function(k){var L=C[k],lo=L[0];L.forEach(function(j){if(W[j*3+1]<W[lo*3+1])lo=j});
+      var bx=W[lo*3],by=W[lo*3+1],bz=W[lo*3+2],hm=top(MG,bx,bz,by+.06*u);
+      if(hm>-1e8){var gap=by-hm;if(gap>.004*u){var dy=gap+.008*u;L.forEach(function(j){W[j*3+1]-=dy})}}
+      else{L.forEach(function(j){W[j*3]=bx;W[j*3+1]=by;W[j*3+2]=bz})}});
+    var inv=new THREE.Matrix4().copy(o.matrixWorld).invert(),N=new Float32Array(n*3);
+    for(i=0;i<n;i++){v.set(W[i*3],W[i*3+1],W[i*3+2]).applyMatrix4(inv);N[i*3]=v.x;N[i*3+1]=v.y;N[i*3+2]=v.z}
+    o.geometry=g.clone();o.geometry.setAttribute('position',new THREE.BufferAttribute(N,3));o.geometry.computeBoundingBox();o.geometry.computeBoundingSphere();o.frustumCulled=false})}
+
 new THREE.GLTFLoader().load(MODEL,function(g){
   rock=g.scene;S.add(rockG);rockG.add(rock);
   var rk=rock.getObjectByName('W_Rock')||rock,box=new THREE.Box3().setFromObject(rk),size=new THREE.Vector3(),ctr=new THREE.Vector3();box.getSize(size);
@@ -793,7 +815,7 @@ new THREE.GLTFLoader().load(MODEL,function(g){
   var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(pos,3));
   var c2=document.createElement('canvas');c2.width=c2.height=64;var x2=c2.getContext('2d'),rg=x2.createRadialGradient(32,32,0,32,32,30);rg.addColorStop(0,'#fff');rg.addColorStop(.55,'rgba(255,255,255,.9)');rg.addColorStop(1,'rgba(255,255,255,0)');x2.fillStyle=rg;x2.fillRect(0,0,64,64);
   seedsPts=new THREE.Points(gg,new THREE.PointsMaterial({color:0x5a3a1c,size:.045,map:new THREE.CanvasTexture(c2),transparent:true,opacity:0,depthWrite:false}));seedsPts.userData.dir=dir;seedsPts.userData.t=-1;S.add(seedsPts);
-  buildRings();try{groups.main&&(groups.main.t=1);applyGroups();rootStems()}catch(e){console.warn(e)}if(groups.main)groups.main.t=0;applyGroups();ready=true;resize();setTimeout(function(){groups.main.target=1},500);
+  buildRings();try{groups.main&&(groups.main.t=1);applyGroups();rootStems();rootGrass()}catch(e){console.warn(e)}if(groups.main)groups.main.t=0;applyGroups();ready=true;resize();setTimeout(function(){groups.main.target=1},500);
 });
 function applyGroups(){for(var k in groups){var gp=groups[k],s=gp.t;s=s*s*(3-2*s);gp.acts.forEach(function(a){a.time=Math.min(a.getClip().duration,s*gp.dur*.999)})}mixer.update(0)}
 var tmpV=new THREE.Vector3(),tmpW=new THREE.Vector3();
@@ -1056,7 +1078,7 @@ var ov=document.getElementById('ov'),nodeLeadG=document.getElementById('nodeLead
 function proj(v){var p=v.clone().project(C);return{x:(p.x+1)/2*W,y:(1-p.y)/2*H,z:p.z}}
 
 var last=performance.now();
-function loop(now){requestAnimationFrame(loop);var dt=Math.min(.25,(now-last)/1000);last=now;if(!ready)return;
+function loop(now){requestAnimationFrame(loop);var dt=Math.min(.25,(now-last)/1000);last=now;if(!ready)return;if(window.__turn){window.__turn=false;azT=shortestTo(az,22);elT=12}if(window.__turnBack){window.__turnBack=false;azT=shortestTo(az,112);elT=16;zoomT=1;focusId=null}var _iw=document.documentElement.classList.contains('iw');window.__ru=(window.__ru==null?1:window.__ru)+((_iw?1:0)-(window.__ru==null?1:window.__ru))*.06;
   var sr=scrolly.getBoundingClientRect();if(sr.bottom<0)return;
   Ps+=(P-Ps)*.12;if(SNAP)Ps=P;tm=ss((Ps-.16)/(mobile?.46:.46));if(window.ESW)ESW.tick(tm);
   if(!dragging){if(Math.abs(vAz)>.02||Math.abs(vEl)>.02){az+=vAz;el=Math.max(-6,Math.min(42,el+vEl));azT=az;elT=el;vAz*=.92;vEl*=.92}else{az+=(azT-az)*.045;el+=(elT-el)*.045}}
@@ -1070,7 +1092,7 @@ function loop(now){requestAnimationFrame(loop);var dt=Math.min(.25,(now-last)/10
   var sM=lerp(1,1.32,ss((tm-.2)/.6));rockG.scale.setScalar(sM);curRingY=rockTop*sM+.05;ringsG.position.y=curRingY;pathG.position.y=curRingY+.004;ground.position.y=rockBot*sM-.18;
   var tg=new THREE.Vector3().copy(tgtS).lerp(new THREE.Vector3(0,curRingY,0),tm);
   C.position.set(tg.x+Math.sin(A)*Math.cos(E)*D,tg.y+Math.sin(E)*D,tg.z+Math.cos(A)*Math.cos(E)*D);C.up.set(0,1,0);C.lookAt(tg);
-  C.setViewOffset(W,H,W/2-(bx.x+bx.w/2),H/2-(bx.y+bx.h/2),W,H);
+  C.setViewOffset(W,H,W/2-(bx.x+bx.w/2),H/2-(bx.y+bx.h/2)+(window.__ru||0)*(mobile?36:90),W,H);
   for(var k in groups){var gp=groups[k];if(gp.t!==gp.target){var sg=Math.sign(gp.target-gp.t);gp.t+=sg*dt/2.4;if((gp.target-gp.t)*sg<0)gp.t=gp.target}}
   applyGroups();
   var sp=seedsPts;if(sp.userData.t>=0){sp.userData.t+=dt/3.0;var st=sp.userData.t;anchorNodes.head.getWorldPosition(tmpV);var at=sp.geometry.attributes.position,dir=sp.userData.dir;
@@ -1476,4 +1498,4 @@ addEventListener('fssBloom',function(){start();var now=performance.now()/1000;
   setTimeout(function(){var f=document.querySelector('.foot');if(f&&f.getBoundingClientRect().top>innerHeight)f.scrollIntoView({behavior:'smooth',block:'end'})},350);run()});
 })();
 </script>
-</body></html>
+<script>(function(){var h=document.documentElement;h.classList.add('iw');var ly=0;var IT={en:'Most of my work starts with three questions. Why is it this way? Does it have to be? What else could it become? This rock is how I answer them.\n\nWhy a rock? It\u2019s a symbol for how I try to design the relationship between technology and the sense of humanity and nature together.',ja:'私の仕事の多くは、3つの問いから始まる。なぜ、こうなっている? そうである必要は? ほかに、何になれる? この石は、その答え方。\n\nなぜ、石なのか? テクノロジーと、人間らしさ、そして自然。その関係をひとつにデザインしようとする、私のやり方の象徴だから。'};var BT={en:['Back to the intro \u2191','Continue \u2193'],ja:['イントロに戻る \u2191','続きへ \u2193']};function jl(){return document.body.classList.contains('ja')?'ja':'en'}function paint(){var d=document.getElementById('introRe');if(!d)return;var l=jl();d.querySelector('p').textContent=IT[l];d.querySelector('button').textContent=BT[l][h.classList.contains('iwr')?1:0];var nt=document.querySelector('#narrX .nt');if(nt)d.querySelector('p').style.fontSize=getComputedStyle(nt).fontSize}new MutationObserver(paint).observe(document.body,{attributes:true,attributeFilter:['class']});function addRe(){var h1=document.querySelector('.xhead h1');if(!h1||document.getElementById('introRe'))return;var d=document.createElement('div');d.id='introRe';d.innerHTML='<button type="button"></button><p></p>';d.querySelector('button').onclick=function(){if(h.classList.contains('iwr'))go();else back()};h1.parentNode.insertBefore(d,h1.nextSibling);paint()}setTimeout(addRe,0);function back(){h.classList.add('iw','iwr');window.__turnBack=true;paint();if(scrollY>0)scrollTo({top:0,behavior:'smooth'})}function go(){if(!h.classList.contains('iw'))return;window.__turn=true;h.classList.remove('iwr');paint();setTimeout(function(){h.classList.remove('iw')},650)}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#narrX .np'))go()},true);function tick(){var hd=document.querySelector('.xhead'),lg=document.getElementById('legend');if(hd&&lg&&innerWidth>720){lg.style.top=Math.max(340,hd.offsetTop+hd.offsetHeight+56)+'px'}var y_=scrollY;if(h.classList.contains('iw')&&!h.classList.contains('iwr')&&y_>30&&ly<=30)go();ly=y_;requestAnimationFrame(tick)}requestAnimationFrame(tick)})()</script></body></html>
